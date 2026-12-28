@@ -5,7 +5,7 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 ## Agora
 
 - Planejamento em validação: funcionalidades, telas e perguntas em [VALIDACAO.md](VALIDACAO.md).
-- Repositório pronto para receber código. O site mostra só uma página provisória.
+- Apresentação no PR 2: https://cristovaoolegario.github.io/app-advogado/. A seguir, a demonstração, que abre na mesma página.
 - Integrações: falta testar o DJEN de uma conexão no Brasil, achar o termo de uso dele e perguntar ao tribunal sobre o Eproc (ver [INTEGRACOES.md](INTEGRACOES.md)).
 
 ## Etapas
@@ -28,7 +28,8 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 - [ ] Pedir ao tribunal acesso de integração ao Eproc. Começa cedo porque a resposta depende do tribunal
 
 ### 2. Apresentação
-- [ ] Landing page em celular e computador
+- [x] Landing page em celular e computador, com um exemplo de prazo contado dia a dia (PR 2)
+- [ ] A advogada ler a página e dizer o que mudaria
 
 ### 3. Demonstração
 - [ ] Telas funcionando no navegador, com dados inventados e sem servidor
@@ -76,6 +77,7 @@ Só acontece se um tribunal aceitar o app. A primeira versão não depende dela.
 | --- | --- | --- |
 | 28/12/2026 | Ordem: apresentação, demonstração, produto | Igual aos apps de professores e dentistas; a advogada valida antes de haver servidor |
 | 28/12/2026 | Mesma base técnica do app-professores: Go, Postgres com isolamento por linha, telas em HTML e JavaScript sem build | Login, isolamento, cópias e CI já existem e estão testados |
+| 28/12/2026 | A apresentação não promete o Eproc nem mostra depoimentos ou números de uso | A integração é incerta e o app ainda não tem usuários |
 | 28/12/2026 | DJEN antes do Eproc | Uma consulta só alcança vários tribunais, e é da publicação no DJEN que o prazo do advogado costuma contar |
 | 28/12/2026 | Servidor no Brasil | A API do DJEN recusa acesso de fora do país |
 | 28/12/2026 | A primeira versão não depende do Eproc | Não achamos tribunal que diga aceitar app privado; TJMG fala em ente público e TRF1 recusa pessoa física |

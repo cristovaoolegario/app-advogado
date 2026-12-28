@@ -106,7 +106,7 @@ Fora da primeira versão: citação pelo Domicílio Judicial Eletrônico, intima
 
 ### Casos de teste
 
-1. Exemplo nosso, a validar: disponibilizado em 15/12/2026, 10 dias úteis. Publicação em 16/12; contam 17 e 18/12, 21, 22, 25, 26, 27, 28 e 29/01 e 01/02. Último dia: **01/02/2027**.
+1. Exemplo nosso, a validar: disponibilizado em 15/12/2026, 10 dias úteis. Publicação em 16/12; contam 17 e 18/12, 21, 22, 25, 26, 27, 28 e 29/01 e 01/02. Último dia: **01/02/2027**. É o exemplo da apresentação: se a regra mudar na validação, a página muda junto.
 2. Exemplo do TJSP, no [Infoeproc 130](https://www.tjsp.jus.br/Download/EPROC/InfoEproc/Infoeproc130.pdf): disponibilizado em 30/01/2026, publicado em 02/02, 15 dias úteis, sem contar 16 e 17/02 (Carnaval). Último dia: **25/02/2026**.
 
 ## Telas
@@ -139,4 +139,5 @@ Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que j�
 | Entrar, primeiro acesso e telas vazias | Começar a usar | Não |
 | Sem internet, busca que falhou, erro ao salvar | Não perder nada | Não |
 | Privacidade e termos | Textos legais | Não |
-| Apresentação e passeio da demonstração | Site | Não |
+| Apresentação | Entender o que o app faz | Programada, sem passar pelo canvas |
+| Passeio da demonstração | Experimentar o app no site | Não |
