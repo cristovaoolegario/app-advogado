@@ -1,0 +1,142 @@
+# Produto
+
+## Para quem
+
+Advogado que trabalha sozinho ou com até umas cinco pessoas, com processos em mais de um tribunal. Hoje ele controla prazo em agenda ou planilha e responde "e o meu processo?" no WhatsApp.
+
+## Funcionalidades
+
+**v1** é a primeira versão que a advogada pode usar de verdade. As outras vêm depois.
+
+### Hoje
+| Funcionalidade | Versão |
+| --- | --- |
+| Publicações por conferir | v1 |
+| Próximos dias: prazos, audiências e tarefas em uma lista só | v1 |
+| Clientes sem notícia há mais de 30 dias (número ajustável) | v1 |
+| Honorários atrasados | v1 |
+| Faixa do recesso, com quantos prazos passam por ele | v1 |
+| Aviso quando a busca de publicações falhou | v1 |
+
+### Publicações e prazos
+| Funcionalidade | Versão |
+| --- | --- |
+| Colar uma publicação | v1 |
+| Buscar no DJEN todo dia, pela OAB | v1 |
+| Ligar a publicação ao caso pelo número do processo | v1 |
+| Mostrar o texto original ao lado da leitura | v1 |
+| Contar o prazo dia a dia no calendário e dizer por que cada dia não conta | v1 |
+| Data sugerida para fazer, com folga antes do último dia | v1 |
+| Lembretes por e-mail | v1 |
+| Buscar no Eproc | Depois da v1 |
+| Calendário do celular (Google, Apple) | Depois da v1 |
+
+### Casos e clientes
+| Funcionalidade | Versão |
+| --- | --- |
+| Resumo do caso, partes, vara e fase | v1 |
+| Andamentos em português claro, a partir das publicações | v1 |
+| Documentos que faltam e mensagem para pedir | v1 |
+| Tarefas e audiências | v1 |
+| Contar um atendimento e o app montar o caso | v1 |
+| Guardar arquivos | Depois da v1 |
+| Área do cliente | Não planejado |
+
+### Aviso ao cliente
+| Funcionalidade | Versão |
+| --- | --- |
+| Escrever a mensagem a partir do que mudou | v1 |
+| Abrir no WhatsApp ou copiar; marcar como avisado | v1 |
+| Enviar sozinho | Não: o advogado sempre envia |
+
+### Honorários
+| Funcionalidade | Versão |
+| --- | --- |
+| Entrada e parcelas: atrasado, a vencer, recebido | v1 |
+| Êxito e sucumbência | v1 |
+| Custas adiantadas para reembolso | Depois da v1 |
+| Boleto e Pix | Depois da v1 |
+
+### Ajuda da IA no caso
+| Funcionalidade | Versão |
+| --- | --- |
+| Próximo passo | v1 |
+| Achar falhas | Depois da v1 |
+| O que a outra parte vai dizer | Depois da v1 |
+| Preparar a audiência | Depois da v1 |
+| Rascunhar uma peça | Depois da v1 |
+| Termo de uso de IA e autorização do cliente | v1 |
+
+A IA não cita jurisprudência na primeira versão, porque pode inventar julgados. Antes de enviar texto à IA, o app troca nomes e documentos por códigos. O escritório pode desligar a IA e continuar usando o resto.
+
+### O que a OAB recomenda sobre IA
+
+Lido em 28/12/2026 no [texto aprovado em 11/11/2024](https://s.oab.org.br/arquivos/2024/11/80a03f8d-e4cb-4bac-a3ea-357009f77d3f.pdf). É uma recomendação. O efeito no app é proposta nossa, a validar.
+
+| A recomendação | No app |
+| --- | --- |
+| Antes de usar IA, o advogado formaliza isso por escrito, e o cliente autoriza com assinatura (4.1.1, 4.2.1 e 4.3.1) | O app gera o termo, e o advogado registra a assinatura. Sem ela, a IA fica desligada naquele cliente |
+| Se o cliente não quiser, o advogado respeita (4.3.2) | Tudo funciona sem IA, com mais digitação |
+| O termo fica arquivado até o fim do serviço (4.3.3) | O caso guarda a data e onde o termo está |
+| Cuidado com dados que identifiquem o cliente (2.1) | Nomes e documentos viram códigos antes do envio |
+| O fornecedor protege os dados e permite não usá-los em treinamento (2.2) | Só contratar fornecedor que garanta isso por escrito |
+| O advogado revisa tudo o que vai ao tribunal (3.7) | Nada sai do app sem revisão |
+| A comunicação com o cliente não pode ser só conteúdo de IA (4.3) | A mensagem é um rascunho; o advogado lê, ajusta e envia |
+
+## Regras de prazo
+
+Proposta para a primeira versão. **Tudo aqui depende da validação da advogada.**
+
+| Regra | Fonte |
+| --- | --- |
+| A publicação é o primeiro dia útil depois da disponibilização no Diário | CPC, art. 224, § 2º |
+| A contagem começa no primeiro dia útil depois da publicação | CPC, art. 224, § 3º |
+| No processo civil, só contam dias úteis | CPC, art. 219 |
+| De 20/12 a 20/01, inclusive, o prazo fica suspenso | CPC, art. 220 |
+| No trabalhista, dias úteis e a mesma suspensão | CLT, arts. 775 e 775-A |
+| No penal, dias corridos; suspensão com exceções: réu preso, Lei Maria da Penha e medidas urgentes | CPP, arts. 798 e 798-A |
+| Prazo em dobro é marcado à mão. O dobro por advogados de escritórios diferentes não vale em autos eletrônicos | CPC, arts. 180, 183, 186 e 229, § 2º |
+| Se o sistema do tribunal ficou fora do ar no primeiro ou no último dia, esse dia passa para o próximo dia útil; o advogado marca à mão | CPC, art. 224, § 1º |
+| Intimação no DJEN e também por outro meio: vale a data do DJEN, quando a lei não exige intimação pessoal | Resolução CNJ 455/2022, art. 11, § 3º |
+| Feriados: nacionais prontos; estaduais, municipais e do tribunal por cadastro | A definir |
+
+Conferidos no texto oficial em 28/12/2026: CPC, [arts. 219, 220, 224 e 229](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-publicacaooriginal-146341-pl.html), CLT, [art. 775](https://www2.camara.leg.br/legin/fed/lei/2017/lei-13467-13-julho-2017-785204-publicacaooriginal-153369-pl.html), e a Resolução 455. Os da CLT 775-A, do CPP e os outros do CPC ainda precisam ser lidos na fonte.
+
+Fora da primeira versão: citação pelo Domicílio Judicial Eletrônico, intimação pessoal pelo sistema, prescrição e decadência. Nesses casos o advogado digita a data final.
+
+### Casos de teste
+
+1. Exemplo nosso, a validar: disponibilizado em 15/12/2026, 10 dias úteis. Publicação em 16/12; contam 17 e 18/12, 21, 22, 25, 26, 27, 28 e 29/01 e 01/02. Último dia: **01/02/2027**.
+2. Exemplo do TJSP, no [Infoeproc 130](https://www.tjsp.jus.br/Download/EPROC/InfoEproc/Infoeproc130.pdf): disponibilizado em 30/01/2026, publicado em 02/02, 15 dias úteis, sem contar 16 e 17/02 (Carnaval). Último dia: **25/02/2026**.
+
+## Telas
+
+Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que já está no canvas de Design, que é privado.
+
+| Tela | O que se faz nela | Desenhada |
+| --- | --- | --- |
+| Hoje | Ver o que é urgente e começar por ali | Celular e computador |
+| Publicações | Ver o que chegou, de onde veio e o que falta conferir | Celular |
+| Conferir publicação | Comparar com o original, ajustar o prazo e salvar | Celular e computador |
+| Prazos | Ver tudo por ordem de urgência | Celular |
+| Casos | Achar um caso | Celular |
+| Caso | Fatos, andamentos, prazos, documentos, honorários | Celular e computador |
+| Avisar o cliente | Rever a mensagem e enviar | Celular |
+| Achar falhas | Ler os pontos fracos e virar tarefa | Celular |
+| Honorários | Ver quem deve e quem pagou | Celular |
+| Conexões | Ligar DJEN e Eproc e ver se estão funcionando | Celular e computador |
+| Mais | No celular, chegar a Honorários, Conexões e Ajustes | Não |
+| Colar publicação | Colar o texto quando a busca não trouxe | Não |
+| Contar um atendimento | Escrever ou ditar e virar caso | Não |
+| Novo caso e editar caso | Cadastro à mão | Não |
+| Novo prazo, tarefa ou audiência | Cadastro à mão | Não |
+| Publicação sem caso | Ligar a um caso ou descartar | Não |
+| Receber honorário | Marcar pagamento | Não |
+| Preparar audiência, outra parte, rascunhar peça | Ajuda da IA | Não |
+| Autorização do cliente para IA | Gerar o termo e registrar a assinatura | Não |
+| Calendário forense | Feriados e suspensões do tribunal | Não |
+| Ajustes, equipe e o que cada um vê | Escritório | Não |
+| Entrar, primeiro acesso e telas vazias | Começar a usar | Não |
+| Sem internet, busca que falhou, erro ao salvar | Não perder nada | Não |
+| Privacidade e termos | Textos legais | Não |
+| Apresentação e passeio da demonstração | Site | Não |

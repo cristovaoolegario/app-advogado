@@ -1,0 +1,85 @@
+# Roadmap
+
+Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesmo PR.
+
+## Agora
+
+- Planejamento em validação: funcionalidades, telas e perguntas em [VALIDACAO.md](VALIDACAO.md).
+- Repositório público criado, só com a documentação. Falta o setup da etapa 1.
+- Integrações: falta testar o DJEN de uma conexão no Brasil, achar o termo de uso dele e perguntar ao tribunal sobre o Eproc (ver [INTEGRACOES.md](INTEGRACOES.md)).
+
+## Etapas
+
+### 0. Planejamento
+- [x] Levantar as funcionalidades a partir do vídeo de referência
+- [x] Desenhar as telas principais, em celular e computador
+- [x] Ler as fontes oficiais que abriram: Resolução 455, CPC, OAB, TJMG, TJSP, TRF1, TJMA e termo do DataJud
+- [ ] Ler na fonte os artigos que faltam: CLT 775-A, CPP 798 e 798-A, CPC 180, 183 e 186
+- [ ] Validação da advogada
+- [ ] Escolher o primeiro tribunal com Eproc
+- [ ] Desenhar as telas restantes (lista em [PRODUTO.md](PRODUTO.md#telas))
+
+### 1. Repositório
+- [x] Repositório público
+- [ ] `main` protegida, CI e GitHub Pages, como no app-dentista
+- [ ] Verificação no CI: PR que muda código e não muda `docs/` falha
+- [ ] Testar a API do DJEN de uma conexão no Brasil
+- [ ] Achar o termo de uso do DJEN ou perguntar ao CNJ sobre uso comercial
+- [ ] Pedir ao tribunal acesso de integração ao Eproc. Começa cedo porque a resposta depende do tribunal
+
+### 2. Apresentação
+- [ ] Landing page em celular e computador
+
+### 3. Demonstração
+- [ ] Telas funcionando no navegador, com dados inventados e sem servidor
+- [ ] Passeio guiado: publicação, prazo, aviso ao cliente
+- [ ] Motor de prazos, já com os testes
+- [ ] Validação da advogada usando a demonstração
+
+### 4. Base do produto
+- [ ] Login por link e Google, escritório e isolamento de dados, a partir do app-professores
+- [ ] Clientes, casos, tarefas, documentos pendentes
+
+### 5. Prazos
+- [ ] Motor de prazos no servidor, com calendário por tribunal e comarca
+- [ ] Hoje, Prazos e lembretes por e-mail
+
+### 6. Publicações
+- [ ] Colar uma publicação
+- [ ] Busca diária no DJEN pelo número da OAB
+- [ ] Aviso quando a busca falha ou atrasa
+
+### 7. Cliente e dinheiro
+- [ ] Avisar o cliente e "clientes sem notícia"
+- [ ] Honorários: entrada, parcelas, êxito e sucumbência
+
+### 8. IA
+- [ ] Termo e autorização do cliente; sem autorização, a IA não roda
+- [ ] Ler a publicação, explicar o andamento e escrever o aviso
+- [ ] Achar falhas, prever a outra parte, preparar audiência, rascunhar peça
+
+### 9. Eproc
+Só acontece se um tribunal aceitar o app. A primeira versão não depende dela.
+- [ ] Consulta de processos e andamentos no primeiro tribunal
+- [ ] Intimações pendentes, sem dar ciência
+- [ ] Outros tribunais com Eproc
+- [ ] Estudo de peticionamento pelo app
+
+### 10. Uso real
+- [ ] Piloto com a advogada, em paralelo ao controle de prazos que ela já usa
+- [ ] Privacidade, termos, cópias de segurança e plano de incidentes
+- [ ] Equipe: associado, estagiário e secretária
+
+## Decisões
+
+| Data | Decisão | Motivo |
+| --- | --- | --- |
+| 28/12/2026 | Ordem: apresentação, demonstração, produto | Igual aos apps de professores e dentistas; a advogada valida antes de haver servidor |
+| 28/12/2026 | Mesma base técnica do app-professores: Go, Postgres com isolamento por linha, telas em HTML e JavaScript sem build | Login, isolamento, cópias e CI já existem e estão testados |
+| 28/12/2026 | DJEN antes do Eproc | Uma consulta só alcança vários tribunais, e é da publicação no DJEN que o prazo do advogado costuma contar |
+| 28/12/2026 | Servidor no Brasil | A API do DJEN recusa acesso de fora do país |
+| 28/12/2026 | A primeira versão não depende do Eproc | Não achamos tribunal que diga aceitar app privado; TJMG fala em ente público e TRF1 recusa pessoa física |
+| 28/12/2026 | IA só com autorização registrada do cliente (proposta, a validar) | A recomendação da OAB pede termo escrito e assinado |
+| 28/12/2026 | DataJud fora do plano | O termo de uso proíbe exploração comercial |
+| 28/12/2026 | Sem robô que entra no Eproc com a senha do advogado | A verificação em duas etapas barra, a senha vira risco e alguns tribunais têm regras para acesso automatizado |
+| 28/12/2026 | "Criar uma aba", do vídeo, fica fora | Mesma escolha do app-dentista |
