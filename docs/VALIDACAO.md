@@ -56,3 +56,14 @@ As respostas entram aqui, com a data. O repositório é público: responda sem n
     - Resposta:
 20. No Carnaval, na Quarta-feira de Cinzas, na Semana Santa e em Corpus Christi, os foros em que você atua fecham? O app avisa e pede o cadastro. Você preferia que ele já descontasse?
     - Resposta:
+21. Ao colar uma publicação, o app só sugere o prazo quando o texto tem um número de dias só. Com dois, você escreve. Isso ajuda ou atrapalha?
+    - Resposta:
+
+## Honorários
+
+22. Entrada, parcelas por mês, êxito em porcentagem e sucumbência cobrem o que você combina com os clientes? Falta cobrar por hora ou por ato?
+    - Resposta:
+23. No êxito, há um limite de porcentagem que o app deveria lembrar? De onde ele vem?
+    - Resposta:
+24. A mensagem de cobrança está no tom certo? Há algo que a OAB não deixa escrever?
+    - Resposta:

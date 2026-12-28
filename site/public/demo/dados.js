@@ -1,13 +1,15 @@
 // O que a pessoa muda na demonstração. Fica só nesta aba do navegador.
-import { casos, itens, publicacoes } from './exemplos.js';
-import { completa, curta, entre, hoje, porExtenso, somaDias } from './datas.js';
+import { casos, honorarios, itens, publicacoes } from './exemplos.js';
+import { completa, curta, entre, hoje, porExtenso, somaDias, somaMeses } from './datas.js';
+import { dinheiro } from './dinheiro.js';
+import { leTexto, mesmoTexto } from './leitura.js';
 import { contaPrazo } from './prazo.js';
 
-const chave = 'app-do-advogado-demo-1';
+const chave = 'app-do-advogado-demo-2';
 
 // Os prazos já conferidos dos exemplos também saem do motor.
 function comeco() {
-  const e = structuredClone({ casos, publicacoes, itens });
+  const e = structuredClone({ casos, publicacoes, itens, honorarios });
   for (const c of Object.values(e.casos)) c.foro = [];
   for (const p of e.publicacoes) if (p.estado === 'conferida' && p.dias) e.itens.push(itemDoPrazo(p, contaPrazo(p.diario, p.dias)));
   return e;
@@ -80,7 +82,7 @@ export function marcaDocumento(quem, i, feito) {
 // O que a pessoa escolheu na conferência, enquanto não salva.
 export function rascunho(id) {
   const p = publicacao(id);
-  return p.rascunho ?? { diario: p.diario, dias: String(p.dias), foro: caso(p.caso).foro, fora: [] };
+  return p.rascunho ?? { diario: p.diario, dias: String(p.dias ?? ''), foro: caso(p.caso).foro, fora: [], nome: p.prazo };
 }
 
 export function guardaRascunho(id, r) {
@@ -96,16 +98,17 @@ export const dataDaTarefa = (quando, conta) => {
 // Só aqui um prazo entra no app, e só depois do toque em "Conferi, pode salvar".
 export function salvaPrazo(id, r, conta) {
   const p = publicacao(id), c = estado.casos[p.caso];
-  muda(`Prazo salvo: ${p.prazo}, até ${completa(conta.fim)}.`, `caso/${p.caso}`, () => {
+  muda(`Prazo salvo: ${r.nome}, até ${completa(conta.fim)}.`, `caso/${p.caso}`, () => {
     p.estado = 'conferida';
-    p.resumo = `${p.andamento}. Prazo até ${curta(conta.fim)}.`;
+    p.prazo = r.nome;
+    p.resumo = `${p.colada ? r.nome : p.andamento}. Prazo até ${curta(conta.fim)}.`;
     p.rascunho = undefined;
     c.foro = r.foro;
     estado.itens.push(itemDoPrazo(p, conta));
     p.tarefas.forEach(([titulo, quando], i) => {
       if (!r.fora.includes(i)) estado.itens.push({ id: `${p.id}-${i}`, tipo: 'tarefa', caso: p.caso, titulo, data: dataDaTarefa(quando, conta) });
     });
-    c.andamentos.unshift([r.diario, p.andamento, `Prazo até ${curta(conta.fim)}.`]);
+    c.andamentos.unshift([r.diario, p.andamento, `${p.colada ? `${r.nome}. ` : ''}Prazo até ${curta(conta.fim)}.`]);
     c.noticia = p.aviso.replace('{fim}', porExtenso(conta.fim));
     c.origem = { diario: r.diario, fim: conta.fim, prazo: p.prazo };
     c.mensagem = undefined;
@@ -123,5 +126,91 @@ export function marcaAvisado(quem) {
   muda(`${caso(quem).nome}: avisado hoje.`, `caso/${quem}`, () => {
     estado.casos[quem].ultimoAviso = hoje;
     estado.casos[quem].mensagem = undefined;
+  });
+}
+
+// Honorários. `quem` limita a um caso.
+const porVencimento = (a, b) => (a.vence ?? '9').localeCompare(b.vence ?? '9');
+export const honorario = (id) => estado.honorarios.find((h) => h.id === id);
+export const honorariosDe = (quem) => estado.honorarios.filter((h) => !quem || h.caso === quem).sort(porVencimento);
+export const aReceber = () => honorariosDe().filter((h) => h.vence && !h.recebido);
+export const atrasados = () => aReceber().filter((h) => h.vence < hoje);
+export const soma = (lista) => lista.reduce((t, h) => t + h.valor, 0);
+
+export function recebe(id, sim, onde) {
+  const h = honorario(id), quanto = `${dinheiro(h.valor)} de ${caso(h.caso).nome}`;
+  muda(sim ? `Recebido hoje: ${quanto}.` : `Voltou para a receber: ${quanto}.`, onde, () => { h.recebido = sim ? hoje : undefined; });
+}
+
+// `novo` traz caso, tipo e o que o tipo pede: valor e vence, com parcelas ou não, ou percentual.
+export function criaHonorario({ parcelas, ...novo }, onde) {
+  const inicio = `novo-${estado.honorarios.length}`;
+  muda(`Honorário salvo no caso de ${caso(novo.caso).nome}.`, onde, () => {
+    for (let i = 0; i < (parcelas ?? 1); i++) {
+      estado.honorarios.push({ ...novo, id: `${inicio}-${i}`, ...(novo.vence && { vence: somaMeses(novo.vence, i) }), ...(parcelas && { n: i + 1, de: parcelas }) });
+    }
+  });
+}
+
+export const oQueE = (h) => ({ parcela: `parcela ${h.n} de ${h.de}`, entrada: 'entrada', exito: 'êxito', sucumbencia: 'sucumbência' })[h.tipo];
+
+export function cobranca(h) {
+  const c = caso(h.caso), quando = `${h.vence < hoje ? 'venceu' : 'vence'} em ${porExtenso(h.vence)}`;
+  return h.mensagem ?? `Oi, ${c.trato}! A ${oQueE(h)} dos honorários, de ${dinheiro(h.valor)}, ${quando}. Pode me dizer quando fica bom para pagar? Se já pagou, me mande o comprovante, por favor.`;
+}
+
+export function guardaCobranca(id, texto) {
+  honorario(id).mensagem = texto;
+  guarda();
+}
+
+// Cobrar não conta como notícia do processo: o cliente continua na lista dos sem notícia.
+export function marcaCobrado(id, onde) {
+  const h = honorario(id);
+  muda(`${caso(h.caso).nome}: cobrança enviada hoje.`, onde, () => { h.cobrado = hoje; h.mensagem = undefined; });
+}
+
+// Buscas. O que deu certo e o que falhou ficam sempre à vista.
+export const buscas = () => ({
+  diario: { quando: estado.buscou ? 'hoje, às 8:30' : 'hoje, às 6:12', trouxe: estado.buscou ? 'Nada novo desde as 6:12.' : 'Trouxe 2 publicações.' },
+  eproc: { quando: 'ontem, às 6:15', falhou: estado.tentou ? '8:30' : '6:15', proxima: '9:00' },
+});
+
+export function busca(qual) {
+  estado[qual === 'diario' ? 'buscou' : 'tentou'] = true;
+  guarda();
+}
+
+// Colar uma publicação. O que a pessoa digita fica guardado até ela salvar.
+export const colando = () => ({ texto: '', diario: '', caso: '', ...estado.colando });
+export function guardaColando(c) {
+  estado.colando = c;
+  guarda();
+}
+
+export const repetida = (texto, diario) => estado.publicacoes.find((p) => p.texto && p.diario === diario && mesmoTexto(texto, p.texto.join('')));
+
+export function cola({ texto, diario, caso: quem }) {
+  const l = leTexto(texto), id = `colada-${estado.publicacoes.length}`;
+  muda(quem ? 'Publicação guardada. Agora confira o prazo.' : 'Publicação guardada. Falta dizer de que caso é.', quem ? `conferir/${id}` : 'publicacoes', () => {
+    estado.publicacoes.unshift({
+      id, colada: true, caso: quem || null, diario, orgao: 'colada por você', estado: 'conferir', dias: l.dias, texto: l.partes, leu: l,
+      resumo: l.dias ? `Colada por você. O texto fala em ${l.dias} ${l.dias === 1 ? 'dia' : 'dias'}.` : 'Colada por você. Falta escrever o prazo.',
+      prazo: '', tarefas: [['Escrever a petição', 'preparo']], andamento: 'Saiu uma publicação',
+      aviso: 'Oi, {trato}! Saiu uma publicação no seu processo, e tenho até {fim} para responder. Se eu precisar de algo seu, chamo por aqui.',
+    });
+    estado.colando = undefined;
+  });
+  return id;
+}
+
+// Publicação que só informa: fica no caso, sem criar prazo.
+export function guardaSemPrazo(id) {
+  const p = publicacao(id);
+  muda('Publicação guardada no caso, sem prazo.', `caso/${p.caso}`, () => {
+    p.estado = 'conferida';
+    p.resumo = 'Guardada sem prazo.';
+    p.rascunho = undefined;
+    estado.casos[p.caso].andamentos.unshift([p.diario, p.andamento, 'Conferida por você, sem prazo.']);
   });
 }

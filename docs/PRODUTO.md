@@ -57,6 +57,13 @@ Advogado que trabalha sozinho ou com até umas cinco pessoas, com processos em m
 | Custas adiantadas para reembolso | Depois da v1 |
 | Boleto e Pix | Depois da v1 |
 
+Como funciona na demonstração:
+- "A vencer" é só o que vence no mês. O que vence depois aparece em "Nos próximos meses".
+- Parcelas vencem no mesmo dia de cada mês; se o mês é mais curto, no último dia dele. O dia não muda por cair em fim de semana.
+- Marcar como recebido usa a data de hoje e pode ser desfeito.
+- Cobrar abre uma mensagem para rever e enviar. Não conta como notícia ao cliente.
+- Êxito guarda só a porcentagem. Sucumbência não tem valor, porque quem fixa é o juiz.
+
 ### Ajuda da IA no caso
 | Funcionalidade | Versão |
 | --- | --- |
@@ -112,6 +119,18 @@ Fora da primeira versão: citação pelo Domicílio Judicial Eletrônico, intima
 
 `site/public/demo/prazo.js` conta prazos do processo civil em dias úteis, de 1 a 180 dias, com as regras acima. Ficam para depois: dias corridos, trabalhista, penal, prazo em dobro e sistema fora do ar.
 
+### Colar uma publicação
+
+`site/public/demo/leitura.js` procura no texto, sem IA:
+
+| O quê | Como | Na dúvida |
+| --- | --- | --- |
+| Processo | Os 20 números, com ou sem pontuação, comparados com os casos | Sem caso, ou com mais de um: a pessoa escolhe |
+| Data do Diário | A data que vem depois de "disponibilizado" ou "disponibilização" | Em branco. A data de "publicado" nunca é usada |
+| Prazo | "15 dias", "15 (quinze) dias", "quinze dias", quando o texto fala em prazo | Em branco se houver dois prazos diferentes, se passar de 180 dias ou se o número puder ser outra coisa |
+
+O texto original aparece inteiro na conferência, com os prazos marcados. O app avisa quando o texto fala em dias corridos, em horas ou em dobro, quando a data do texto é outra e quando a publicação parece repetida. A pessoa escreve o que precisa fazer, confere e salva, ou guarda no caso sem prazo.
+
 ### Casos de teste
 
 1. Exemplo nosso, a validar: disponibilizado em 15/12/2026, 10 dias úteis. Publicação em 16/12; contam 17 e 18/12, 21, 22, 25, 26, 27, 28 e 29/01 e 01/02. Último dia: **01/02/2027**. É o exemplo da apresentação: se a regra mudar na validação, a página muda junto.
@@ -121,7 +140,7 @@ Os dois estão nos testes, com feriados, recesso e uma conferência de todos os 
 
 ## Telas
 
-Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que já está no canvas de Design, que é privado. Na demonstração já funcionam Hoje, Publicações, Conferir, Prazos, Casos, Caso e Avisar, sem os botões do que ainda não existe; ligar uma publicação a um caso é feito na própria tela de Publicações.
+Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que já está no canvas de Design, que é privado. Na demonstração já funcionam Hoje, Publicações, Conferir, Colar publicação, Prazos, Casos, Caso, Avisar, Honorários, Novo honorário, Cobrar, Conexões e Mais, sem os botões do que ainda não existe; ligar uma publicação a um caso é feito na própria tela de Publicações.
 
 | Tela | O que se faz nela | Desenhada |
 | --- | --- | --- |
@@ -135,13 +154,15 @@ Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que j�
 | Achar falhas | Ler os pontos fracos e virar tarefa | Celular |
 | Honorários | Ver quem deve e quem pagou | Celular |
 | Conexões | Ligar DJEN e Eproc e ver se estão funcionando | Celular e computador |
-| Mais | No celular, chegar a Honorários, Conexões e Ajustes | Não |
-| Colar publicação | Colar o texto quando a busca não trouxe | Não |
+| Mais | No celular, chegar a Honorários, Conexões e Ajustes | Programada, sem passar pelo canvas; falta Ajustes |
+| Colar publicação | Colar o texto quando a busca não trouxe | Programada, sem passar pelo canvas |
 | Contar um atendimento | Escrever ou ditar e virar caso | Não |
 | Novo caso e editar caso | Cadastro à mão | Não |
 | Novo prazo, tarefa ou audiência | Cadastro à mão | Não |
 | Publicação sem caso | Ligar a um caso ou descartar | Não |
-| Receber honorário | Marcar pagamento | Não |
+| Novo honorário | Entrada, parcelas, êxito ou sucumbência | Programada, sem passar pelo canvas |
+| Cobrar honorário | Rever a mensagem e enviar | Programada, igual a Avisar o cliente |
+| Receber honorário | Dia do pagamento e pagamento em parte | Não; marcar como recebido hoje já funciona |
 | Preparar audiência, outra parte, rascunhar peça | Ajuda da IA | Não |
 | Autorização do cliente para IA | Gerar o termo e registrar a assinatura | Não |
 | Calendário forense | Feriados e suspensões do tribunal | Não |

@@ -64,6 +64,30 @@ export const publicacoes = [
   { id: 'recurso', caso: 'padaria', diario: '2026-11-27', dias: 15, prazo: 'Contrarrazões de apelação', estado: 'conferida', resumo: 'O fornecedor recorreu. Contrarrazões até 21/01.' },
 ];
 
+// Valores em centavos. Sem `vence`, só entra no fim do processo.
+export const honorarios = [
+  { id: 'antonio-entrada', caso: 'antonio', tipo: 'entrada', valor: 150000, vence: '2026-08-25', recebido: '2026-08-25' },
+  { id: 'antonio-exito', caso: 'antonio', tipo: 'exito', percentual: 30 },
+  { id: 'claudia-1', caso: 'claudia', tipo: 'parcela', n: 1, de: 3, valor: 140000, vence: '2026-10-22', recebido: '2026-10-22' },
+  { id: 'claudia-2', caso: 'claudia', tipo: 'parcela', n: 2, de: 3, valor: 140000, vence: '2026-11-22', recebido: '2026-11-23' },
+  { id: 'claudia-3', caso: 'claudia', tipo: 'parcela', n: 3, de: 3, valor: 140000, vence: '2026-12-22' },
+  { id: 'joana-entrada', caso: 'joana', tipo: 'entrada', valor: 140000, vence: '2026-12-10', recebido: '2026-12-10' },
+  { id: 'joana-exito', caso: 'joana', tipo: 'exito', percentual: 20 },
+  { id: 'padaria-1', caso: 'padaria', tipo: 'parcela', n: 1, de: 2, valor: 90000, vence: '2026-11-02', recebido: '2026-11-03' },
+  { id: 'padaria-2', caso: 'padaria', tipo: 'parcela', n: 2, de: 2, valor: 90000, vence: '2026-12-02', recebido: '2026-12-02' },
+  { id: 'renato-1', caso: 'renato', tipo: 'parcela', n: 1, de: 4, valor: 80000, vence: '2026-11-04', recebido: '2026-11-04' },
+  { id: 'renato-2', caso: 'renato', tipo: 'parcela', n: 2, de: 4, valor: 80000, vence: '2026-12-04' },
+  { id: 'renato-3', caso: 'renato', tipo: 'parcela', n: 3, de: 4, valor: 80000, vence: '2027-01-04' },
+  { id: 'renato-4', caso: 'renato', tipo: 'parcela', n: 4, de: 4, valor: 80000, vence: '2027-02-04' },
+];
+
+// O texto do botão "Usar um exemplo", em Colar uma publicação.
+export const textoDeExemplo = `Disponibilizado no Diário em 15/12/2026
+Processo 1002345-00.2026.0.00.0000
+1ª Vara de Família
+
+Intimem-se as partes para que, no prazo comum de 15 (quinze) dias, juntem aos autos a avaliação atualizada do imóvel. Depois, voltem os autos conclusos para decisão.`;
+
 export const itens = [
   { id: 'sandra', tipo: 'tarefa', caso: 'joana', titulo: 'Ligar para a testemunha Sandra', data: '2026-12-16' },
   { id: 'instrucao', tipo: 'audiencia', caso: 'joana', titulo: 'Audiência de instrução, 14:30', data: '2027-01-27' },
