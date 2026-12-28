@@ -15,3 +15,35 @@ O app ainda não foi programado. A ordem é apresentação, demonstração com d
 | [AGENTS.md](AGENTS.md) | Regras para quem programa aqui, pessoa ou agente |
 
 O repositório é público. Nele não entram dados de clientes, números de processos reais, senhas, chaves nem arquivos `.env`.
+
+## Ver no computador
+
+Só precisa do Go. Por enquanto há apenas uma página provisória.
+
+```
+go run ./cmd/site
+```
+
+Abra http://127.0.0.1:8091. Para gerar os arquivos do site, use uma pasta nova ou vazia:
+
+```
+go run ./cmd/site -out dist
+```
+
+## Testar
+
+```
+go test ./...
+go test -tags e2e ./e2e
+bash scripts/check-docs-test.sh
+```
+
+O segundo comando abre o site em um navegador de verdade. Na primeira vez, baixa o navegador. Para guardar imagens das telas, defina `SHOTS` com o caminho de uma pasta.
+
+## Pipeline
+
+Cada PR passa por documentação, testes, lint, navegador, busca de segredos, análise do código e dependências vulneráveis. A `main` só recebe mudanças por PR com tudo verde, e cada merge publica o site no GitHub Pages.
+
+A verificação de documentação falha quando o código muda e `docs/` não. Textos `.md`, testes, `.github/` e `go.mod`/`go.sum` não contam como código.
+
+As versões das ferramentas ficam em `scripts/install-tools.sh`, com o hash conferido. O Dependabot não atualiza esse arquivo.
