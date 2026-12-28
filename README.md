@@ -20,7 +20,7 @@ O repositório é público. Nele não entram dados de clientes, números de proc
 
 ## Ver no computador
 
-Só precisa do Go. Por enquanto há apenas a apresentação.
+Só precisa do Go. Há a apresentação e o começo da demonstração, em `/demo/`.
 
 ```
 go run ./cmd/site

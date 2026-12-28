@@ -98,20 +98,30 @@ Proposta para a primeira versão. **Tudo aqui depende da validação da advogada
 | Prazo em dobro é marcado à mão. O dobro por advogados de escritórios diferentes não vale em autos eletrônicos | CPC, arts. 180, 183, 186 e 229, § 2º |
 | Se o sistema do tribunal ficou fora do ar no primeiro ou no último dia, esse dia passa para o próximo dia útil; o advogado marca à mão | CPC, art. 224, § 1º |
 | Intimação no DJEN e também por outro meio: vale a data do DJEN, quando a lei não exige intimação pessoal | Resolução CNJ 455/2022, art. 11, § 3º |
-| Feriados: nacionais prontos; estaduais, municipais e do tribunal por cadastro | A definir |
+| Feriados nacionais, descontados sozinhos: 1/1, 21/4, 1/5, 7/9, 12/10, 2/11, 15/11, 20/11 e 25/12 | [Lei 10.607/2002](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10607-19-dezembro-2002-473572-publicacaooriginal-1-pl.html), [Lei 6.802/1980](https://www2.camara.leg.br/legin/fed/lei/1980-1987/lei-6802-30-junho-1980-357065-publicacaooriginal-1-pl.html) e [Lei 14.759/2023](https://www2.camara.leg.br/legin/fed/lei/2023/lei-14759-21-dezembro-2023-795091-publicacaooriginal-170522-pl.html) |
+| Feriados estaduais, municipais e do tribunal: por cadastro | A definir de onde vêm |
+| Carnaval, Quarta-feira de Cinzas, Semana Santa, Corpus Christi, 11/8, 1/11 e 8/12 não são descontados sozinhos: o app avisa quando um deles entra na conta | Vários são feriado só na Justiça Federal ([Lei 5.010/1966, art. 62, no calendário do TRF4](https://www.trf4.jus.br/trf4/controlador.php?acao=calendario_feriados_listar&selOrgao=1)) |
+| Publicação que cai entre 20/12 e 20/01: fica nesse dia, e a conta começa no primeiro dia útil depois de 20/01 | Leitura nossa dos arts. 220 e 224; pergunta 19 em [VALIDACAO.md](VALIDACAO.md) |
+| Data com folga: dois dias úteis antes do último. A tarefa de escrever fica dois dias úteis antes dela | Sugestão nossa; pergunta 8 |
 
 Conferidos no texto oficial em 28/12/2026: CPC, [arts. 219, 220, 224 e 229](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-publicacaooriginal-146341-pl.html), CLT, [art. 775](https://www2.camara.leg.br/legin/fed/lei/2017/lei-13467-13-julho-2017-785204-publicacaooriginal-153369-pl.html), e a Resolução 455. Os da CLT 775-A, do CPP e os outros do CPC ainda precisam ser lidos na fonte.
 
 Fora da primeira versão: citação pelo Domicílio Judicial Eletrônico, intimação pessoal pelo sistema, prescrição e decadência. Nesses casos o advogado digita a data final.
+
+### O que já está programado
+
+`site/public/demo/prazo.js` conta prazos do processo civil em dias úteis, de 1 a 180 dias, com as regras acima. Ficam para depois: dias corridos, trabalhista, penal, prazo em dobro e sistema fora do ar.
 
 ### Casos de teste
 
 1. Exemplo nosso, a validar: disponibilizado em 15/12/2026, 10 dias úteis. Publicação em 16/12; contam 17 e 18/12, 21, 22, 25, 26, 27, 28 e 29/01 e 01/02. Último dia: **01/02/2027**. É o exemplo da apresentação: se a regra mudar na validação, a página muda junto.
 2. Exemplo do TJSP, no [Infoeproc 130](https://www.tjsp.jus.br/Download/EPROC/InfoEproc/Infoeproc130.pdf): disponibilizado em 30/01/2026, publicado em 02/02, 15 dias úteis, sem contar 16 e 17/02 (Carnaval). Último dia: **25/02/2026**.
 
+Os dois estão nos testes, com feriados, recesso e uma conferência de todos os dias de 2026 e 2027 por uma segunda conta.
+
 ## Telas
 
-Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que já está no canvas de Design, que é privado.
+Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que já está no canvas de Design, que é privado. Na demonstração já funcionam Hoje, Publicações, Conferir, Prazos, Casos, Caso e Avisar, sem os botões do que ainda não existe; ligar uma publicação a um caso é feito na própria tela de Publicações.
 
 | Tela | O que se faz nela | Desenhada |
 | --- | --- | --- |

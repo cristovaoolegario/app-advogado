@@ -1,38 +1,6 @@
-@font-face {
-  font-family: "Hanken Grotesk";
-  src: url("static/hanken-grotesk.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-:root {
-  --tinta: #2b151c;
-  --suave: #6d5560;
-  --linha: #eadfe2;
-  --fundo: #f7f4f4;
-  --vinho: #4a0f26;
-  --rosa: #f5e1e5;
-  --conta: #f0c5cf;
-  --amarelo: #f3d33f;
-}
-
-*, ::before, ::after { box-sizing: border-box; }
-::selection { background: var(--amarelo); color: var(--tinta); }
-
-body {
-  margin: 0;
-  background: var(--fundo);
-  color: var(--tinta);
-  font: 18px/1.5 "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-
-h1, h2, h3, p, dl, dd, ol, ul, figure, blockquote { margin: 0; padding: 0; }
-ol, ul { list-style: none; }
-h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+body { font-size: 18px; line-height: 1.5; }
 h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -0.02em; }
 h3 { font-size: 22px; line-height: 1.25; }
-p, dd, blockquote { text-wrap: pretty; }
 .largura { max-width: 1272px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 48px); }
 
 /* Abertura */

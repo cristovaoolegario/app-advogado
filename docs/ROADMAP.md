@@ -5,7 +5,9 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 ## Agora
 
 - Planejamento em validação: funcionalidades, telas e perguntas em [VALIDACAO.md](VALIDACAO.md).
-- Apresentação no PR 2: https://cristovaoolegario.github.io/app-advogado/. A seguir, a demonstração, que abre na mesma página.
+- Apresentação no ar: https://cristovaoolegario.github.io/app-advogado/.
+- Demonstração começada no PR 3, em `/demo/`: da publicação ao aviso ao cliente. A apresentação ainda não leva até ela e os buscadores são avisados para não a listar; isso muda quando o passeio guiado estiver pronto.
+- A seguir na demonstração: honorários, conexões, colar uma publicação e o passeio guiado.
 - Integrações: falta testar o DJEN de uma conexão no Brasil, achar o termo de uso dele e perguntar ao tribunal sobre o Eproc (ver [INTEGRACOES.md](INTEGRACOES.md)).
 
 ## Etapas
@@ -32,9 +34,12 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 - [ ] A advogada ler a página e dizer o que mudaria
 
 ### 3. Demonstração
-- [ ] Telas funcionando no navegador, com dados inventados e sem servidor
-- [ ] Passeio guiado: publicação, prazo, aviso ao cliente
-- [ ] Motor de prazos, já com os testes
+- [x] Motor de prazos do processo civil, em dias úteis, com os testes (PR 3)
+- [x] Caminho principal: Hoje, Publicações, Conferir, Prazos, Casos, Caso e Avisar o cliente (PR 3)
+- [ ] Honorários, Conexões e colar uma publicação
+- [ ] Ajuda da IA no caso, com respostas prontas
+- [ ] Passeio guiado e entrada pela apresentação
+- [ ] Prazos do trabalhista e do penal, depois de lidos os artigos que faltam
 - [ ] Validação da advogada usando a demonstração
 
 ### 4. Base do produto
@@ -77,6 +82,9 @@ Só acontece se um tribunal aceitar o app. A primeira versão não depende dela.
 | --- | --- | --- |
 | 28/12/2026 | Ordem: apresentação, demonstração, produto | Igual aos apps de professores e dentistas; a advogada valida antes de haver servidor |
 | 28/12/2026 | Mesma base técnica do app-professores: Go, Postgres com isolamento por linha, telas em HTML e JavaScript sem build | Login, isolamento, cópias e CI já existem e estão testados |
+| 28/12/2026 | O motor desconta sozinho só os feriados nacionais. Carnaval, Semana Santa, Corpus Christi e os da Justiça Federal geram aviso, e o advogado cadastra | Variam por tribunal. Sem o cadastro, a data sai antes da certa, nunca depois |
+| 28/12/2026 | Publicação que cai no recesso: a conta começa em 21/01 (proposta, a validar) | Das duas leituras possíveis, é a que dá a data mais cedo |
+| 28/12/2026 | A primeira parte da demonstração só conta prazo do processo civil | Os artigos do penal e do trabalhista ainda não foram lidos na fonte |
 | 28/12/2026 | A apresentação não promete o Eproc nem mostra depoimentos ou números de uso | A integração é incerta e o app ainda não tem usuários |
 | 28/12/2026 | DJEN antes do Eproc | Uma consulta só alcança vários tribunais, e é da publicação no DJEN que o prazo do advogado costuma contar |
 | 28/12/2026 | Servidor no Brasil | A API do DJEN recusa acesso de fora do país |
