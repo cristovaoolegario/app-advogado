@@ -2,6 +2,8 @@
 
 App para advogado que trabalha sozinho ou em escritório pequeno. Ele busca as publicações, calcula o prazo dia a dia, avisa o cliente em português claro e mostra o que falta receber. Quem confirma é sempre o advogado.
 
+Apresentação: https://cristovaoolegario.github.io/app-advogado/
+
 O app ainda não foi programado. A ordem é apresentação, demonstração com dados inventados e, depois, o produto.
 
 ## Documentação
@@ -18,7 +20,7 @@ O repositório é público. Nele não entram dados de clientes, números de proc
 
 ## Ver no computador
 
-Só precisa do Go. Por enquanto há apenas uma página provisória.
+Só precisa do Go. Por enquanto há apenas a apresentação.
 
 ```
 go run ./cmd/site
@@ -45,5 +47,7 @@ O segundo comando abre o site em um navegador de verdade. Na primeira vez, baixa
 Cada PR passa por documentação, testes, lint, navegador, busca de segredos, análise do código e dependências vulneráveis. A `main` só recebe mudanças por PR com tudo verde, e cada merge publica o site no GitHub Pages.
 
 A verificação de documentação falha quando o código muda e `docs/` não. Textos `.md`, testes, `.github/` e `go.mod`/`go.sum` não contam como código.
+
+A letra do site é a Hanken Grotesk, com a licença em `site/public/static/hanken-grotesk-OFL.txt`.
 
 As versões das ferramentas ficam em `scripts/install-tools.sh`, com o hash conferido. O Dependabot não atualiza esse arquivo.
