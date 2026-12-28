@@ -49,3 +49,10 @@ As respostas entram aqui, com a data. O repositório é público: responda sem n
     - Resposta:
 18. Se o Eproc nunca puder ser conectado, só o Diário e um atalho para abrir o processo já ajudam?
     - Resposta:
+
+## Dúvidas que surgiram ao programar os prazos
+
+19. A publicação que cai entre 20/12 e 20/01 conta como publicada nesse dia, e o prazo começa em 21/01? Ou só vale como publicada em 21/01, e o prazo começa em 22/01? O app usa a primeira, que dá a data mais cedo.
+    - Resposta:
+20. No Carnaval, na Quarta-feira de Cinzas, na Semana Santa e em Corpus Christi, os foros em que você atua fecham? O app avisa e pede o cadastro. Você preferia que ele já descontasse?
+    - Resposta:

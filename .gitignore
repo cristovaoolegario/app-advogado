@@ -5,3 +5,7 @@
 *.dump
 coverage.out
 /dist
+
+# Configuração local de ferramentas
+/.claude/
+/.impeccable/

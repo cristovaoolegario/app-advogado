@@ -54,7 +54,7 @@ func open(t *testing.T, path string, width int) pw.Page {
 	must(t, site.Build(dir))
 	s := httptest.NewServer(http.StripPrefix("/app/", http.FileServer(http.Dir(dir))))
 	t.Cleanup(s.Close)
-	page, err := browser.NewPage(pw.BrowserNewPageOptions{Viewport: &pw.Size{Width: width, Height: 844}})
+	page, err := browser.NewPage(pw.BrowserNewPageOptions{Viewport: &pw.Size{Width: width, Height: 844}, Locale: pw.String("pt-BR")})
 	must(t, err)
 	page.SetDefaultTimeout(4000)
 	var mu sync.Mutex
