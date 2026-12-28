@@ -6,8 +6,8 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 
 - Planejamento em validação: funcionalidades, telas e perguntas em [VALIDACAO.md](VALIDACAO.md).
 - Apresentação no ar: https://cristovaoolegario.github.io/app-advogado/.
-- Demonstração em `/demo/`: da publicação ao aviso ao cliente (PR 3), honorários, conexões e colar uma publicação (PR 4). A apresentação ainda não leva até ela e os buscadores são avisados para não a listar; isso muda quando o passeio guiado estiver pronto.
-- A seguir na demonstração: cadastros à mão, ajuda da IA com respostas prontas e o passeio guiado.
+- Demonstração em `/demo/`: da publicação ao aviso ao cliente (PR 3), honorários, conexões e colar uma publicação (PR 4), cadastros à mão (PR 5). A apresentação ainda não leva até ela e os buscadores são avisados para não a listar; isso muda quando o passeio guiado estiver pronto.
+- A seguir na demonstração: contar um atendimento, ajuda da IA com respostas prontas e o passeio guiado.
 - Integrações: falta testar o DJEN de uma conexão no Brasil, achar o termo de uso dele e perguntar ao tribunal sobre o Eproc (ver [INTEGRACOES.md](INTEGRACOES.md)).
 
 ## Etapas
@@ -39,7 +39,8 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 - [x] Honorários: atrasado, a vencer, recebido, novo, cobrar, êxito e sucumbência (PR 4)
 - [x] Conexões, com a busca que falhou à vista, e a tela Mais no celular (PR 4)
 - [x] Colar uma publicação: o app acha processo, data e prazo no texto, e a pessoa confere (PR 4)
-- [ ] Cadastro à mão: novo caso, editar caso, novo prazo, tarefa ou audiência
+- [x] Cadastro à mão: criar e editar caso, prazo, tarefa e audiência; apagar os três últimos (PR 5)
+- [x] Criar um caso a partir da publicação que chegou sem caso (PR 5)
 - [ ] Contar um atendimento e virar caso, com resposta pronta
 - [ ] Ajuda da IA no caso, com respostas prontas
 - [ ] Pedir ao cliente o documento que falta, a partir do caso
@@ -51,12 +52,18 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 - [ ] Login por link e Google, escritório e isolamento de dados, a partir do app-professores
 - [ ] Clientes, casos, tarefas, audiências, documentos pendentes e a mensagem para pedi-los
 - [ ] Cadastro à mão de casos, prazos, tarefas e audiências
+- [ ] Documentos que o caso precisa: acrescentar, editar e tirar
+- [ ] Encerrar, reabrir e apagar um caso
+- [ ] Não perder o que foi digitado ao sair de um cadastro sem salvar
+- [ ] Ver o que já foi concluído e reabrir
 - [ ] Ajustes: dias sem notícia, folga do prazo, dados do escritório
 - [ ] Primeiro acesso, telas vazias, sem internet e erro ao salvar
 
 ### 5. Prazos
 - [ ] Motor de prazos no servidor, com calendário por tribunal e comarca
 - [ ] Trabalhista, penal, dias corridos, prazo em dobro e sistema do tribunal fora do ar
+- [ ] Recontar os outros prazos do caso quando entra um feriado do foro
+- [ ] Rever a mensagem ao cliente quando um prazo é apagado
 - [ ] Hoje, Prazos, faixa do recesso e lembretes por e-mail
 
 ### 6. Publicações
@@ -104,6 +111,9 @@ Só acontece se um tribunal aceitar o app. A primeira versão não depende dela.
 | 28/12/2026 | O motor desconta sozinho só os feriados nacionais. Carnaval, Semana Santa, Corpus Christi e os da Justiça Federal geram aviso, e o advogado cadastra | Variam por tribunal. Sem o cadastro, a data sai antes da certa, nunca depois |
 | 28/12/2026 | Publicação que cai no recesso: a conta começa em 21/01 (proposta, a validar) | Das duas leituras possíveis, é a que dá a data mais cedo |
 | 28/12/2026 | A primeira parte da demonstração só conta prazo do processo civil | Os artigos do penal e do trabalhista ainda não foram lidos na fonte |
+| 28/12/2026 | O prazo cadastrado à mão pode ser contado pelo motor ou ter o último dia escrito pelo advogado. O escrito fica marcado como "data escrita por você" | O motor só conta o processo civil, e a pessoa precisa saber o que o app calculou e o que não calculou |
+| 28/12/2026 | Mudar a data de um prazo corrige também o andamento, a publicação e a mensagem ao cliente | Uma data velha na mensagem é pior do que nenhuma |
+| 28/12/2026 | Data em fim de semana, feriado, recesso ou já passada gera aviso e não impede salvar | Quem decide é o advogado |
 | 28/12/2026 | Ao colar, o app acha o prazo por padrões do texto, sem IA. Com dois prazos diferentes, ou nenhum claro, deixa em branco | Prazo sugerido errado é pior do que campo vazio |
 | 28/12/2026 | O app só usa a data que vem depois de "disponibilizado", nunca a de "publicado" | São dias diferentes, e trocar um pelo outro empurra o último dia para depois |
 | 28/12/2026 | Cobrar honorário não conta como notícia ao cliente | Quem recebeu só a cobrança continua sem saber do processo |

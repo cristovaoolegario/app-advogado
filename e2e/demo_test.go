@@ -61,6 +61,16 @@ func TestDemoTelas(t *testing.T) {
 				{"caso/padaria", "Padaria Sol Nascente"},
 				{"caso/renato", "Renato Dias"},
 				{"avisar/antonio", "Avisar o cliente"},
+				{"caso-novo", "Novo caso"},
+				{"caso-novo/laudo", "Novo caso"},
+				{"caso-novo/ppp", "Casos"},
+				{"caso-editar/antonio", "Editar caso"},
+				{"caso-editar/nada", "Casos"},
+				{"item-novo", "Novo prazo ou tarefa"},
+				{"item-novo/claudia", "Novo prazo ou tarefa"},
+				{"item-editar/instrucao", "Editar"},
+				{"item-editar/prazo-replica", "Editar"},
+				{"item-editar/nada", "Prazos"},
 				{"honorarios", "Honorários"},
 				{"honorario-novo", "Novo honorário"},
 				{"honorario-novo/renato", "Novo honorário"},
@@ -91,7 +101,7 @@ func TestDemoTelas(t *testing.T) {
 					}
 					const ids = [...document.querySelectorAll("[id]")].map((x) => x.id);
 					if (new Set(ids).size !== ids.length) erros.push("ids repetidos");
-					for (const a of document.querySelectorAll("a")) if (!/^#(hoje|publicacoes|prazos|casos|honorarios|conexoes|mais|colar|cobrar\/renato-2|honorario-novo(\/(antonio|claudia|joana|padaria|renato))?|(caso|avisar)\/(antonio|claudia|joana|padaria|renato)|conferir\/ppp)$/.test(a.getAttribute("href"))) erros.push("link: " + a.href);
+					for (const a of document.querySelectorAll("a")) if (!/^#(hoje|publicacoes|prazos|casos|honorarios|conexoes|mais|colar|cobrar\/renato-2|caso-novo(\/laudo)?|item-editar\/(sandra|instrucao|prazo-replica|prazo-recurso)|(honorario|item)-novo(\/(antonio|claudia|joana|padaria|renato))?|(caso|avisar|caso-editar)\/(antonio|claudia|joana|padaria|renato)|conferir\/ppp)$/.test(a.getAttribute("href"))) erros.push("link: " + a.href);
 					return erros.join("\n");
 				}`)
 				must(t, err)

@@ -90,5 +90,5 @@ Intimem-se as partes para que, no prazo comum de 15 (quinze) dias, juntem aos au
 
 export const itens = [
   { id: 'sandra', tipo: 'tarefa', caso: 'joana', titulo: 'Ligar para a testemunha Sandra', data: '2026-12-16' },
-  { id: 'instrucao', tipo: 'audiencia', caso: 'joana', titulo: 'Audiência de instrução, 14:30', data: '2027-01-27' },
+  { id: 'instrucao', tipo: 'audiencia', caso: 'joana', titulo: 'Audiência de instrução', data: '2027-01-27', hora: '14:30' },
 ];

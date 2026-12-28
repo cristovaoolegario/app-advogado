@@ -19,6 +19,12 @@ function parado(d, foro) {
   return nome ? { data: d, tipo: 'feriado', nome } : null;
 }
 
+// Por que um dia não teria expediente, ou nada: "sábado", "Natal", "recesso".
+export function semExpediente(d, foro = []) {
+  const p = parado(d, foro);
+  return noRecesso(d) ? 'recesso' : p && (p.nome ?? nomeDoDia(d));
+}
+
 // Do dia em que saiu no Diário até o último dia, um registro por dia.
 // `foro` são os feriados cadastrados: [{ data, nome }].
 export function contaPrazo(diario, dias, foro = []) {

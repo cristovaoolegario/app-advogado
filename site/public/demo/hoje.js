@@ -1,5 +1,5 @@
 import { selo } from './conexoes.js';
-import { atrasados, buscas, caso, oQueE, passamPeloRecesso, pendentes, porConferir, semNoticia } from './dados.js';
+import { atrasados, buscas, caso, oQueE, passamPeloRecesso, pendentes, porConferir, semNoticia, textoDoAviso } from './dados.js';
 import { distancia, maiuscula } from './datas.js';
 import { dinheiro } from './dinheiro.js';
 import { e, icone } from './dom.js';
@@ -21,7 +21,7 @@ export function telaHoje(mostrar) {
           e('a', { class: 'botao so-celular', href: '#colar' }, icone('copiar'), 'Colar publicação'),
           secao('Próximos dias', {}, itens.length > 0 ? listaDeItens(itens, 'hoje', mostrar) : e('p', { class: 'nota' }, 'Nada marcado.'), e('a', { class: 'ligacao', href: '#prazos' }, 'Ver todos os prazos'))),
         e('div', {}, secao('Clientes sem notícia', {}, sem.length > 0
-          ? sem.map((c) => linha(e('strong', {}, c.nome), `Último aviso ${distancia(c.ultimoAviso)}`, e('a', { class: 'botao', href: `#avisar/${c.id}`, 'aria-label': `Avisar ${c.nome}` }, 'Avisar')))
+          ? sem.map((c) => linha(e('strong', {}, c.nome), maiuscula(textoDoAviso(c)), e('a', { class: 'botao', href: `#avisar/${c.id}`, 'aria-label': `Avisar ${c.nome}` }, 'Avisar')))
           : e('p', { class: 'nota' }, 'Todos receberam notícia nos últimos 30 dias.')),
         devem.length > 0 && secao('Honorários atrasados', {}, devem.map((h) => linha(e('strong', {}, dinheiro(h.valor)), `${caso(h.caso).nome}, ${oQueE(h)}, ${distancia(h.vence)}${h.cobrado ? `, cobrada ${distancia(h.cobrado)}` : ''}`,
           e('a', { class: 'botao', href: `#cobrar/${h.id}`, 'aria-label': `Cobrar ${caso(h.caso).nome}, ${oQueE(h)}` }, 'Cobrar')))),
