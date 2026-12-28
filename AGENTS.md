@@ -29,4 +29,5 @@ Só marque `[x]` no que está no `main` e testado. O que está pela metade fica 
 ## Jeito de trabalhar
 
 - `main` só recebe PR com o CI verde.
+- Funcionalidade nova entra com E2E no mesmo PR, em `e2e/`: o caminho principal e o que dá errado, em celular e computador. Defeito corrigido ganha um teste que falhava antes.
 - Textos da interface em português do Brasil, simples e sem juridiquês quando quem lê é o cliente.
