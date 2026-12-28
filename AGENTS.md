@@ -6,7 +6,7 @@ Leia `docs/ROADMAP.md` e a parte de `docs/PRODUTO.md` que trata do que vai mudar
 
 ## A documentação anda junto com o código
 
-Um PR só está pronto quando a documentação diz o que o código faz. No mesmo PR:
+Um PR só está pronto quando a documentação diz o que o código faz. O CI falha se o código mudar e `docs/` não, mas não sabe se o texto está certo: isso é com quem abre o PR. No mesmo PR:
 
 1. Em `docs/ROADMAP.md`, marque o que terminou, com o número do PR, e atualize "Agora" e a data.
 2. Mudou uma tela, funcionalidade ou regra: atualize `docs/PRODUTO.md`.

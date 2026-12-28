@@ -5,7 +5,7 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 ## Agora
 
 - Planejamento em validação: funcionalidades, telas e perguntas em [VALIDACAO.md](VALIDACAO.md).
-- Repositório público criado, só com a documentação. Falta o setup da etapa 1.
+- Repositório pronto para receber código. O site mostra só uma página provisória.
 - Integrações: falta testar o DJEN de uma conexão no Brasil, achar o termo de uso dele e perguntar ao tribunal sobre o Eproc (ver [INTEGRACOES.md](INTEGRACOES.md)).
 
 ## Etapas
@@ -21,8 +21,8 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 
 ### 1. Repositório
 - [x] Repositório público
-- [ ] `main` protegida, CI e GitHub Pages, como no app-dentista
-- [ ] Verificação no CI: PR que muda código e não muda `docs/` falha
+- [x] `main` protegida, CI e GitHub Pages, como no app-dentista (PR 1)
+- [x] Verificação no CI: PR que muda código e não muda `docs/` falha (PR 1)
 - [ ] Testar a API do DJEN de uma conexão no Brasil
 - [ ] Achar o termo de uso do DJEN ou perguntar ao CNJ sobre uso comercial
 - [ ] Pedir ao tribunal acesso de integração ao Eproc. Começa cedo porque a resposta depende do tribunal
