@@ -1,14 +1,20 @@
 // Escolhe a tela pelo endereço (#hoje, #conferir/ppp, #caso/antonio) e desenha-a.
-import { telaAvisar } from './avisar.js';
+import { telaAvisar, telaCobrar } from './avisar.js';
 import { telaCaso, telaCasos } from './casos.js';
+import { telaColar } from './colar.js';
+import { telaConexoes } from './conexoes.js';
 import { telaConferir } from './conferir.js';
-import { avisoEm, caso, desfaz, porConferir, publicacao, recomeca } from './dados.js';
+import { avisoEm, caso, desfaz, honorario, porConferir, publicacao, recomeca } from './dados.js';
 import { e, icone } from './dom.js';
 import { telaHoje } from './hoje.js';
+import { telaHonorarios, telaNovoHonorario } from './honorarios.js';
+import { telaMais } from './mais.js';
 import { telaPrazos } from './prazos.js';
 import { telaPublicacoes } from './publicacoes.js';
 
-const abas = [['hoje', 'casa', 'Hoje'], ['publicacoes', 'publicacao', 'Publicações'], ['prazos', 'relogio', 'Prazos'], ['casos', 'pasta', 'Casos']];
+const abas = [['hoje', 'casa', 'Hoje'], ['publicacoes', 'publicacao', 'Publicações'], ['prazos', 'relogio', 'Prazos'], ['casos', 'pasta', 'Casos'],
+  ['honorarios', 'dinheiro', 'Honorários', 'so-pc'], ['conexoes', 'tomada', 'Conexões', 'so-pc'], ['mais', 'menu', 'Mais', 'so-celular']];
+const emMais = ['honorarios', 'conexoes', 'mais'];
 let aqui;
 
 function tela(endereco) {
@@ -16,17 +22,23 @@ function tela(endereco) {
   if (area === 'caso' && caso(id)) return telaCaso(id, mostrar);
   if (area === 'avisar' && caso(id)) return telaAvisar(id);
   if (area === 'conferir' && p?.caso && p.estado === 'conferir') return telaConferir(id, mostrar);
+  if (area === 'cobrar' && honorario(id)?.vence && !honorario(id).recebido) return telaCobrar(id);
+  if (area === 'honorario-novo' && (!id || caso(id))) return telaNovoHonorario(id);
   switch (area) {
     case 'publicacoes': case 'conferir': return telaPublicacoes(mostrar);
     case 'prazos': return telaPrazos(mostrar);
     case 'casos': case 'caso': case 'avisar': return telaCasos();
+    case 'honorarios': case 'honorario-novo': case 'cobrar': return telaHonorarios(mostrar);
+    case 'conexoes': return telaConexoes(mostrar);
+    case 'colar': return telaColar();
+    case 'mais': return telaMais();
     default: return telaHoje(mostrar);
   }
 }
 
 function menu(aba) {
   const n = porConferir().length;
-  return abas.map(([k, i, r]) => e('a', { href: `#${k}`, 'aria-current': k === aba ? 'page' : null }, icone(i), e('span', {}, r),
+  return abas.map(([k, i, r, classe]) => e('a', { href: `#${k}`, class: classe, 'aria-current': k === aba || (k === 'mais' && emMais.includes(aba)) ? 'page' : null }, icone(i), e('span', {}, r),
     k === 'publicacoes' && n > 0 && e('span', { class: 'quantas' }, n, e('span', { class: 'so-leitor' }, ' para conferir'))));
 }
 
@@ -36,7 +48,7 @@ function mostrar() {
   document.title = `${t.titulo} · Demonstração do app do advogado`;
   document.getElementById('menu').replaceChildren(...menu(t.aba));
   document.getElementById('tela').replaceChildren(
-    e('header', {}, t.voltar && e('a', { class: 'voltar', href: `#${t.voltar[0]}`, 'aria-label': `Voltar para ${t.voltar[1]}` }, icone('volta')), e('div', {}, titulo, e('p', {}, t.sub))),
+    e('header', {}, t.voltar && e('a', { class: 'voltar', href: `#${t.voltar[0]}`, 'aria-label': `Voltar para ${t.voltar[1]}` }, icone('volta')), e('div', {}, titulo, e('p', {}, t.sub)), t.acoes && e('div', { class: 'acoes so-pc' }, t.acoes)),
     e('main', {},
       a && e('div', { class: 'salvo', role: 'status' }, icone('certo'), e('span', {}, a.texto), e('button', { type: 'button', on: { click: () => { desfaz(); mostrar(); document.querySelector('h1').focus({ preventScroll: true }); } } }, 'Desfazer')),
       t.corpo.flat().filter(Boolean)),

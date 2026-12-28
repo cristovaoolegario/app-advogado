@@ -6,8 +6,8 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 
 - Planejamento em validação: funcionalidades, telas e perguntas em [VALIDACAO.md](VALIDACAO.md).
 - Apresentação no ar: https://cristovaoolegario.github.io/app-advogado/.
-- Demonstração começada no PR 3, em `/demo/`: da publicação ao aviso ao cliente. A apresentação ainda não leva até ela e os buscadores são avisados para não a listar; isso muda quando o passeio guiado estiver pronto.
-- A seguir na demonstração: honorários, conexões, colar uma publicação e o passeio guiado.
+- Demonstração em `/demo/`: da publicação ao aviso ao cliente (PR 3), honorários, conexões e colar uma publicação (PR 4). A apresentação ainda não leva até ela e os buscadores são avisados para não a listar; isso muda quando o passeio guiado estiver pronto.
+- A seguir na demonstração: cadastros à mão, ajuda da IA com respostas prontas e o passeio guiado.
 - Integrações: falta testar o DJEN de uma conexão no Brasil, achar o termo de uso dele e perguntar ao tribunal sobre o Eproc (ver [INTEGRACOES.md](INTEGRACOES.md)).
 
 ## Etapas
@@ -36,31 +36,44 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 ### 3. Demonstração
 - [x] Motor de prazos do processo civil, em dias úteis, com os testes (PR 3)
 - [x] Caminho principal: Hoje, Publicações, Conferir, Prazos, Casos, Caso e Avisar o cliente (PR 3)
-- [ ] Honorários, Conexões e colar uma publicação
+- [x] Honorários: atrasado, a vencer, recebido, novo, cobrar, êxito e sucumbência (PR 4)
+- [x] Conexões, com a busca que falhou à vista, e a tela Mais no celular (PR 4)
+- [x] Colar uma publicação: o app acha processo, data e prazo no texto, e a pessoa confere (PR 4)
+- [ ] Cadastro à mão: novo caso, editar caso, novo prazo, tarefa ou audiência
+- [ ] Contar um atendimento e virar caso, com resposta pronta
 - [ ] Ajuda da IA no caso, com respostas prontas
+- [ ] Pedir ao cliente o documento que falta, a partir do caso
 - [ ] Passeio guiado e entrada pela apresentação
 - [ ] Prazos do trabalhista e do penal, depois de lidos os artigos que faltam
 - [ ] Validação da advogada usando a demonstração
 
 ### 4. Base do produto
 - [ ] Login por link e Google, escritório e isolamento de dados, a partir do app-professores
-- [ ] Clientes, casos, tarefas, documentos pendentes
+- [ ] Clientes, casos, tarefas, audiências, documentos pendentes e a mensagem para pedi-los
+- [ ] Cadastro à mão de casos, prazos, tarefas e audiências
+- [ ] Ajustes: dias sem notícia, folga do prazo, dados do escritório
+- [ ] Primeiro acesso, telas vazias, sem internet e erro ao salvar
 
 ### 5. Prazos
 - [ ] Motor de prazos no servidor, com calendário por tribunal e comarca
-- [ ] Hoje, Prazos e lembretes por e-mail
+- [ ] Trabalhista, penal, dias corridos, prazo em dobro e sistema do tribunal fora do ar
+- [ ] Hoje, Prazos, faixa do recesso e lembretes por e-mail
 
 ### 6. Publicações
 - [ ] Colar uma publicação
+- [ ] Ligar ao caso pelo número do processo; publicação sem caso e publicação repetida
 - [ ] Busca diária no DJEN pelo número da OAB
 - [ ] Aviso quando a busca falha ou atrasa
 
 ### 7. Cliente e dinheiro
 - [ ] Avisar o cliente e "clientes sem notícia"
 - [ ] Honorários: entrada, parcelas, êxito e sucumbência
+- [ ] Editar e apagar um honorário, escolher o dia em que o cliente pagou, pagamento em parte e o valor do êxito no fim do processo
 
 ### 8. IA
 - [ ] Termo e autorização do cliente; sem autorização, a IA não roda
+- [ ] Contar um atendimento e o app montar o caso
+- [ ] Próximo passo do caso
 - [ ] Ler a publicação, explicar o andamento e escrever o aviso
 - [ ] Achar falhas, prever a outra parte, preparar audiência, rascunhar peça
 
@@ -76,6 +89,12 @@ Só acontece se um tribunal aceitar o app. A primeira versão não depende dela.
 - [ ] Privacidade, termos, cópias de segurança e plano de incidentes
 - [ ] Equipe: associado, estagiário e secretária
 
+### Depois da primeira versão
+- [ ] Guardar arquivos no caso
+- [ ] Calendário do celular (Google, Apple)
+- [ ] Custas adiantadas para reembolso
+- [ ] Boleto e Pix
+
 ## Decisões
 
 | Data | Decisão | Motivo |
@@ -85,6 +104,10 @@ Só acontece se um tribunal aceitar o app. A primeira versão não depende dela.
 | 28/12/2026 | O motor desconta sozinho só os feriados nacionais. Carnaval, Semana Santa, Corpus Christi e os da Justiça Federal geram aviso, e o advogado cadastra | Variam por tribunal. Sem o cadastro, a data sai antes da certa, nunca depois |
 | 28/12/2026 | Publicação que cai no recesso: a conta começa em 21/01 (proposta, a validar) | Das duas leituras possíveis, é a que dá a data mais cedo |
 | 28/12/2026 | A primeira parte da demonstração só conta prazo do processo civil | Os artigos do penal e do trabalhista ainda não foram lidos na fonte |
+| 28/12/2026 | Ao colar, o app acha o prazo por padrões do texto, sem IA. Com dois prazos diferentes, ou nenhum claro, deixa em branco | Prazo sugerido errado é pior do que campo vazio |
+| 28/12/2026 | O app só usa a data que vem depois de "disponibilizado", nunca a de "publicado" | São dias diferentes, e trocar um pelo outro empurra o último dia para depois |
+| 28/12/2026 | Cobrar honorário não conta como notícia ao cliente | Quem recebeu só a cobrança continua sem saber do processo |
+| 28/12/2026 | Na demonstração, Conexões diz que nenhuma busca é real e que o Eproc depende de um tribunal aceitar. "Escolher tribunal", do desenho, virou "Colar uma publicação" | Não prometer uma integração que pode não existir |
 | 28/12/2026 | A apresentação não promete o Eproc nem mostra depoimentos ou números de uso | A integração é incerta e o app ainda não tem usuários |
 | 28/12/2026 | DJEN antes do Eproc | Uma consulta só alcança vários tribunais, e é da publicação no DJEN que o prazo do advogado costuma contar |
 | 28/12/2026 | Servidor no Brasil | A API do DJEN recusa acesso de fora do país |

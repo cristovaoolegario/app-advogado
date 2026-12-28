@@ -61,6 +61,15 @@ func TestDemoTelas(t *testing.T) {
 				{"caso/padaria", "Padaria Sol Nascente"},
 				{"caso/renato", "Renato Dias"},
 				{"avisar/antonio", "Avisar o cliente"},
+				{"honorarios", "Honorários"},
+				{"honorario-novo", "Novo honorário"},
+				{"honorario-novo/renato", "Novo honorário"},
+				{"cobrar/renato-2", "Cobrar honorário"},
+				{"cobrar/renato-1", "Honorários"},
+				{"cobrar/antonio-exito", "Honorários"},
+				{"conexoes", "Conexões"},
+				{"colar", "Colar uma publicação"},
+				{"mais", "Mais"},
 				{"caso/constructor", "Casos"},
 				{"nada", "Bom dia, Dra. Helena"},
 			} {
@@ -74,6 +83,7 @@ func TestDemoTelas(t *testing.T) {
 					if (document.documentElement.scrollWidth > innerWidth) erros.push("passa da largura: " + document.documentElement.scrollWidth);
 					if (document.querySelectorAll("h1").length !== 1) erros.push("títulos");
 					for (const c of document.querySelectorAll("a, button, input, select, textarea, summary")) {
+						if (!c.checkVisibility()) continue;
 						const r = c.getBoundingClientRect(), nome = c.getAttribute("aria-label") || c.innerText || c.labels?.[0]?.innerText;
 						if (!nome?.trim()) erros.push("sem nome: " + c.outerHTML.slice(0, 80));
 						if (c.matches("button, .botao, #menu a, .voltar, .campo input, select, summary") && r.height < 44) erros.push("baixo: " + nome);
@@ -81,7 +91,7 @@ func TestDemoTelas(t *testing.T) {
 					}
 					const ids = [...document.querySelectorAll("[id]")].map((x) => x.id);
 					if (new Set(ids).size !== ids.length) erros.push("ids repetidos");
-					for (const a of document.querySelectorAll("a")) if (!/^#(hoje|publicacoes|prazos|casos|(caso|avisar)\/(antonio|claudia|joana|padaria|renato)|conferir\/ppp)$/.test(a.getAttribute("href"))) erros.push("link: " + a.href);
+					for (const a of document.querySelectorAll("a")) if (!/^#(hoje|publicacoes|prazos|casos|honorarios|conexoes|mais|colar|cobrar\/renato-2|honorario-novo(\/(antonio|claudia|joana|padaria|renato))?|(caso|avisar)\/(antonio|claudia|joana|padaria|renato)|conferir\/ppp)$/.test(a.getAttribute("href"))) erros.push("link: " + a.href);
 					return erros.join("\n");
 				}`)
 				must(t, err)
@@ -167,6 +177,15 @@ func TestDemoDaPublicacaoAoAviso(t *testing.T) {
 func TestDemoNadaSemConferir(t *testing.T) {
 	p := open(t, "demo/#conferir/ppp", 390)
 	tem(t, p, "#fim", "01/02/2027")
+	// A barra de baixo fica por cima do calendário quando a tela rola.
+	atras, err := p.Evaluate(`() => { const m = document.querySelector('.lateral').getBoundingClientRect(), erros = [];
+		for (const d of document.querySelectorAll('.dias span:not(:empty)')) { d.scrollIntoView({ block: 'end' }); const r = d.getBoundingClientRect();
+			if (!document.elementFromPoint(r.left + r.width / 2, m.top + 20).closest('.lateral')) erros.push(d.textContent); }
+		scrollTo(0, 0); return erros.join(' ') }`)
+	must(t, err)
+	if atras != "" {
+		t.Errorf("dias por cima da barra: %v", atras)
+	}
 	must(t, p.GetByText("Deixar para depois").Click())
 	tem(t, p, "h1", "Publicações")
 	vai(t, p, "prazos")

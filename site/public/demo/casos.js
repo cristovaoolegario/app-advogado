@@ -1,7 +1,7 @@
-import { caso, marcaDocumento, pendentes, porConferir, todosOsCasos } from './dados.js';
+import { caso, honorariosDe, marcaDocumento, pendentes, porConferir, todosOsCasos } from './dados.js';
 import { curta, distancia, entre, hoje } from './datas.js';
 import { e, icone } from './dom.js';
-import { linha, listaDeItens, secao } from './pecas.js';
+import { cabeca, linha, listaDeHonorarios, listaDeItens, secao } from './pecas.js';
 
 const simples = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
@@ -21,11 +21,11 @@ export function telaCasos() {
 }
 
 export function telaCaso(id, mostrar) {
-  const c = caso(id), itens = pendentes(id), novas = porConferir().filter((p) => p.caso === id);
+  const c = caso(id), itens = pendentes(id), novas = porConferir().filter((p) => p.caso === id), combinado = honorariosDe(id);
   return {
     aba: 'casos', voltar: ['casos', 'Casos'], titulo: c.nome, sub: `${c.acao} contra ${c.contra}`,
     corpo: [
-      novas.map((p) => secao('1 publicação para conferir', { class: 'destaque' }, linha(e('span', {}, p.resumo), null, e('a', { class: 'botao principal', href: `#conferir/${p.id}` }, 'Conferir prazo')))),
+      novas.length > 0 && secao(novas.length === 1 ? '1 publicação para conferir' : `${novas.length} publicações para conferir`, { class: 'destaque' }, novas.map((p) => linha(e('span', {}, p.resumo), null, e('a', { class: 'botao principal', href: `#conferir/${p.id}` }, 'Conferir prazo')))),
       e('div', { class: 'colunas' },
         e('div', {},
           secao('O caso', {}, e('p', {}, c.resumo)),
@@ -36,6 +36,7 @@ export function telaCaso(id, mostrar) {
           c.documentos.length > 0 && secao('Documentos', {}, c.documentos.map((d, i) => e('label', { class: 'linha' },
             e('input', { type: 'checkbox', id: `doc-${i}`, checked: d.feito, on: { change: (ev) => { marcaDocumento(id, i, ev.target.checked); mostrar(); } } }),
             e('span', { class: 'texto' }, e('strong', {}, d.nome), e('span', { class: 'nota' }, d.nota ?? 'Falta'))))),
+          e('section', {}, cabeca('Honorários', e('a', { class: 'ligacao', href: `#honorario-novo/${id}` }, 'Novo honorário')), combinado.length > 0 ? listaDeHonorarios(combinado, `caso/${id}`, mostrar, false) : e('p', { class: 'nota' }, 'Nada combinado ainda.')),
           secao('Dados', {}, e('dl', { class: 'dados' }, [['Processo', c.processo], ['Onde corre', c.orgao], ['Outra parte', c.contra.replace(/^o /, '')]].map(([k, v]) => [e('dt', {}, k), e('dd', {}, v)]))))),
     ],
   };
