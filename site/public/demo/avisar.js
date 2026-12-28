@@ -1,5 +1,5 @@
 // O app escreve, o advogado lê e envia. Nada sai daqui sozinho.
-import { caso, cobranca, guardaCobranca, guardaMensagem, honorario, marcaAvisado, marcaCobrado, mensagem, oQueE, porConferir } from './dados.js';
+import { caso, cobranca, guardaCobranca, guardaMensagem, honorario, marcaAvisado, marcaCobrado, mensagem, oQueE, porConferir, textoDoAviso } from './dados.js';
 import { curta, distancia } from './datas.js';
 import { dinheiro } from './dinheiro.js';
 import { e, icone } from './dom.js';
@@ -26,7 +26,7 @@ function escreve({ texto, guardar, antes, depois, enviei, marcar }) {
 export function telaAvisar(id) {
   const c = caso(id), falta = porConferir().find((p) => p.caso === id);
   return {
-    aba: 'casos', voltar: [`caso/${id}`, c.nome], titulo: 'Avisar o cliente', sub: `${c.nome}, último aviso ${distancia(c.ultimoAviso)}`,
+    aba: 'casos', voltar: [`caso/${id}`, c.nome], titulo: 'Avisar o cliente', sub: `${c.nome}, ${textoDoAviso(c)}`,
     corpo: escreve({
       texto: mensagem(c), guardar: (t) => guardaMensagem(id, t),
       antes: falta && alerta('Há uma publicação deste caso para conferir. Confira antes, e a mensagem já sai com o prazo certo. ', e('a', { href: `#conferir/${falta.id}` }, 'Conferir prazo')),

@@ -14,6 +14,7 @@ function semCaso(p, mostrar) {
   return [e('p', {}, p.colada ? 'Esta publicação ainda não está em nenhum caso.' : 'O número não está em nenhum caso do escritório.'),
     e('label', { class: 'campo sem-caso' }, 'É de qual caso?', escolha), erro,
     e('div', { class: 'botoes' }, e('button', { type: 'button', class: 'botao principal', on: { click: ligar } }, 'Ligar ao caso'),
+      e('a', { class: 'botao', href: `#caso-novo/${p.id}` }, 'Criar um caso'),
       e('button', { type: 'button', class: 'botao', on: { click: () => { descarta(p.id, 'publicacoes'); mostrar(); } } }, 'Não é meu'))];
 }
 

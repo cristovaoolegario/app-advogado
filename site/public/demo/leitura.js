@@ -11,6 +11,7 @@ const dias = new RegExp(`(?<![\\p{L}\\d.,/-])(?:(\\d{1,3})(?:\\s*\\([^)]{1,40}\\
 const processo = /(?<!\d)\d{7}-?\d{2}\.?\d{4}\.?\d\.?\d{2}\.?\d{4}(?!\d)/g;
 
 export const soDigitos = (s) => s.replace(/\D/g, '');
+export const numeroDoProcesso = (s) => soDigitos(s).replace(/^(\d{7})(\d\d)(\d{4})(\d)(\d\d)(\d{4})$/, '$1-$2.$3.$4.$5.$6');
 
 // A data só vale se vier depois de "disponibilizado", e nunca a da publicação, que é outro dia.
 function dataDoDiario(texto) {

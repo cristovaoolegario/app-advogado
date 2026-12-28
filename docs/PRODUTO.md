@@ -42,6 +42,13 @@ Advogado que trabalha sozinho ou com até umas cinco pessoas, com processos em m
 | Guardar arquivos | Depois da v1 |
 | Área do cliente | Não planejado |
 
+Como os cadastros funcionam na demonstração:
+- **Caso:** só o cliente e o assunto são obrigatórios. O número do processo tem 20 algarismos e não pode estar em dois casos. O app não confere os dígitos verificadores.
+- **Tarefa e audiência:** a audiência pede hora e avisa se já há outra no mesmo dia e hora.
+- **Prazo:** contado a partir do Diário, com o calendário e os feriados do foro, ou com o último dia escrito à mão.
+- **Avisos:** data que já passou e, em prazo ou audiência, dia sem expediente. Nenhum impede salvar.
+- **Cliente que nunca foi avisado:** entra em "sem notícia" 30 dias depois de o caso ser criado.
+
 ### Aviso ao cliente
 | Funcionalidade | Versão |
 | --- | --- |
@@ -140,7 +147,7 @@ Os dois estão nos testes, com feriados, recesso e uma conferência de todos os 
 
 ## Telas
 
-Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que já está no canvas de Design, que é privado. Na demonstração já funcionam Hoje, Publicações, Conferir, Colar publicação, Prazos, Casos, Caso, Avisar, Honorários, Novo honorário, Cobrar, Conexões e Mais, sem os botões do que ainda não existe; ligar uma publicação a um caso é feito na própria tela de Publicações.
+Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que já está no canvas de Design, que é privado. Na demonstração já funcionam Hoje, Publicações, Conferir, Colar publicação, Prazos, Casos, Caso, Avisar, Honorários, Novo honorário, Cobrar, Conexões, Mais e os cadastros de caso, prazo, tarefa e audiência, sem os botões do que ainda não existe; ligar uma publicação a um caso é feito na própria tela de Publicações.
 
 | Tela | O que se faz nela | Desenhada |
 | --- | --- | --- |
@@ -157,9 +164,9 @@ Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que j�
 | Mais | No celular, chegar a Honorários, Conexões e Ajustes | Programada, sem passar pelo canvas; falta Ajustes |
 | Colar publicação | Colar o texto quando a busca não trouxe | Programada, sem passar pelo canvas |
 | Contar um atendimento | Escrever ou ditar e virar caso | Não |
-| Novo caso e editar caso | Cadastro à mão | Não |
-| Novo prazo, tarefa ou audiência | Cadastro à mão | Não |
-| Publicação sem caso | Ligar a um caso ou descartar | Não |
+| Novo caso e editar caso | Cadastro à mão | Programada, sem passar pelo canvas |
+| Novo prazo, tarefa ou audiência | Cadastro à mão | Programada, sem passar pelo canvas |
+| Publicação sem caso | Ligar a um caso, criar um ou descartar | Programada dentro de Publicações |
 | Novo honorário | Entrada, parcelas, êxito ou sucumbência | Programada, sem passar pelo canvas |
 | Cobrar honorário | Rever a mensagem e enviar | Programada, igual a Avisar o cliente |
 | Receber honorário | Dia do pagamento e pagamento em parte | Não; marcar como recebido hoje já funciona |

@@ -67,3 +67,10 @@ As respostas entram aqui, com a data. O repositório é público: responda sem n
     - Resposta:
 24. A mensagem de cobrança está no tom certo? Há algo que a OAB não deixa escrever?
     - Resposta:
+
+## Cadastros
+
+25. Olhando o cadastro de um caso, falta algum dado que você usa todo dia? Sobra algum?
+    - Resposta:
+26. Audiência marcada para um dia de recesso, feriado ou fim de semana: basta o app avisar?
+    - Resposta:
