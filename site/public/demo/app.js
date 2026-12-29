@@ -1,11 +1,12 @@
 // Escolhe a tela pelo endereço (#hoje, #conferir/ppp, #caso/antonio) e desenha-a.
+import { telaAtendimento, telaConferirAtendimento } from './atendimento.js';
 import { telaAvisar, telaCobrar } from './avisar.js';
 import { telaCadastroDeCaso, telaCadastroDeItem } from './cadastros.js';
 import { telaCaso, telaCasos } from './casos.js';
 import { telaColar } from './colar.js';
 import { telaConexoes } from './conexoes.js';
 import { telaConferir } from './conferir.js';
-import { avisoEm, caso, desfaz, honorario, pendente, porConferir, publicacao, recomeca } from './dados.js';
+import { avisoEm, caso, contando, desfaz, honorario, pendente, porConferir, publicacao, recomeca } from './dados.js';
 import { e, icone } from './dom.js';
 import { telaHoje } from './hoje.js';
 import { telaHonorarios, telaNovoHonorario } from './honorarios.js';
@@ -29,6 +30,7 @@ function tela(endereco) {
   if (area === 'caso-editar' && caso(id)) return telaCadastroDeCaso(id);
   if (area === 'item-novo' && (!id || caso(id))) return telaCadastroDeItem(null, id);
   if (area === 'item-editar' && pendente(id)) return telaCadastroDeItem(id);
+  if (area === 'atendimento-conferir' && contando().proposta) return telaConferirAtendimento();
   switch (area) {
     case 'publicacoes': case 'conferir': return telaPublicacoes(mostrar);
     case 'prazos': case 'item-novo': case 'item-editar': return telaPrazos(mostrar);
@@ -36,6 +38,7 @@ function tela(endereco) {
     case 'honorarios': case 'honorario-novo': case 'cobrar': return telaHonorarios(mostrar);
     case 'conexoes': return telaConexoes(mostrar);
     case 'colar': return telaColar();
+    case 'atendimento': case 'atendimento-conferir': return telaAtendimento();
     case 'mais': return telaMais();
     default: return telaHoje(mostrar);
   }

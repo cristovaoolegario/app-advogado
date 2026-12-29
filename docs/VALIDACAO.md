@@ -74,3 +74,14 @@ As respostas entram aqui, com a data. O repositório é público: responda sem n
     - Resposta:
 26. Audiência marcada para um dia de recesso, feriado ou fim de semana: basta o app avisar?
     - Resposta:
+
+## Atendimento
+
+27. Você anota o atendimento durante a conversa ou depois? Escrevendo ou ditando?
+    - Resposta:
+28. Nos dois exemplos, as tarefas, os documentos e as perguntas sugeridas fazem sentido? O que você teria acrescentado?
+    - Resposta:
+29. No primeiro atendimento, o cliente já teria assinado a autorização para o uso de IA?
+    - Resposta:
+30. Ao abrir um caso, o app deveria avisar se a outra parte já é ou foi sua cliente?
+    - Resposta:

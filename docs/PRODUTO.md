@@ -49,6 +49,15 @@ Como os cadastros funcionam na demonstração:
 - **Avisos:** data que já passou e, em prazo ou audiência, dia sem expediente. Nenhum impede salvar.
 - **Cliente que nunca foi avisado:** entra em "sem notícia" 30 dias depois de o caso ser criado.
 
+Como contar um atendimento funciona na demonstração:
+- A pessoa escreve ou dita, pelo microfone do teclado, o que o cliente contou. O app não grava áudio.
+- **Com a autorização do cliente marcada:** o app sugere os dados do caso, tarefas, documentos que faltam e o que ainda perguntar. As respostas são prontas e só existem para os dois exemplos; nenhuma IA é usada.
+- **Sem a autorização, ou com outro texto:** a mesma tela abre vazia, com o texto ao lado e o motivo escrito.
+- A conferência mostra o texto original, os trechos que sustentam a sugestão e como ele iria para a IA, sem os nomes.
+- Só entra o que ficou marcado, e nada é criado antes de "Conferi, pode criar". Até lá, os campos e as marcas ficam guardados nesta aba.
+- O app lembra que não conta prescrição nem decadência e avisa quando o cliente já tem um caso.
+- Mudar o texto ou a autorização desfaz a sugestão e o que foi ajustado nela.
+
 ### Aviso ao cliente
 | Funcionalidade | Versão |
 | --- | --- |
@@ -147,7 +156,7 @@ Os dois estão nos testes, com feriados, recesso e uma conferência de todos os 
 
 ## Telas
 
-Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que já está no canvas de Design, que é privado. Na demonstração já funcionam Hoje, Publicações, Conferir, Colar publicação, Prazos, Casos, Caso, Avisar, Honorários, Novo honorário, Cobrar, Conexões, Mais e os cadastros de caso, prazo, tarefa e audiência, sem os botões do que ainda não existe; ligar uma publicação a um caso é feito na própria tela de Publicações.
+Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que já está no canvas de Design, que é privado. Na demonstração já funcionam Hoje, Publicações, Conferir, Colar publicação, Prazos, Casos, Caso, Avisar, Honorários, Novo honorário, Cobrar, Conexões, Mais, Contar um atendimento e os cadastros de caso, prazo, tarefa e audiência, sem os botões do que ainda não existe; ligar uma publicação a um caso é feito na própria tela de Publicações.
 
 | Tela | O que se faz nela | Desenhada |
 | --- | --- | --- |
@@ -163,7 +172,7 @@ Cada uma terá versão de celular e de computador. "Desenhada" quer dizer que j�
 | Conexões | Ligar DJEN e Eproc e ver se estão funcionando | Celular e computador |
 | Mais | No celular, chegar a Honorários, Conexões e Ajustes | Programada, sem passar pelo canvas; falta Ajustes |
 | Colar publicação | Colar o texto quando a busca não trouxe | Programada, sem passar pelo canvas |
-| Contar um atendimento | Escrever ou ditar e virar caso | Não |
+| Contar um atendimento | Escrever ou ditar, conferir e virar caso | Programada, sem passar pelo canvas |
 | Novo caso e editar caso | Cadastro à mão | Programada, sem passar pelo canvas |
 | Novo prazo, tarefa ou audiência | Cadastro à mão | Programada, sem passar pelo canvas |
 | Publicação sem caso | Ligar a um caso, criar um ou descartar | Programada dentro de Publicações |
