@@ -54,6 +54,7 @@ function marca(texto, achados) {
 }
 
 const simples = (s) => s.normalize('NFD').replace(/[^\p{L}\d]/gu, '').toLowerCase();
+export const textoIgual = (a, b) => simples(a) === simples(b);
 export function mesmoTexto(a, b) {
   const [x, y] = [simples(a), simples(b)].sort((p, q) => p.length - q.length);
   return x.length >= 40 && y.includes(x);

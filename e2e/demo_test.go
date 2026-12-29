@@ -61,6 +61,8 @@ func TestDemoTelas(t *testing.T) {
 				{"caso/padaria", "Padaria Sol Nascente"},
 				{"caso/renato", "Renato Dias"},
 				{"avisar/antonio", "Avisar o cliente"},
+				{"atendimento", "Contar um atendimento"},
+				{"atendimento-conferir", "Contar um atendimento"},
 				{"caso-novo", "Novo caso"},
 				{"caso-novo/laudo", "Novo caso"},
 				{"caso-novo/ppp", "Casos"},
@@ -101,7 +103,7 @@ func TestDemoTelas(t *testing.T) {
 					}
 					const ids = [...document.querySelectorAll("[id]")].map((x) => x.id);
 					if (new Set(ids).size !== ids.length) erros.push("ids repetidos");
-					for (const a of document.querySelectorAll("a")) if (!/^#(hoje|publicacoes|prazos|casos|honorarios|conexoes|mais|colar|cobrar\/renato-2|caso-novo(\/laudo)?|item-editar\/(sandra|instrucao|prazo-replica|prazo-recurso)|(honorario|item)-novo(\/(antonio|claudia|joana|padaria|renato))?|(caso|avisar|caso-editar)\/(antonio|claudia|joana|padaria|renato)|conferir\/ppp)$/.test(a.getAttribute("href"))) erros.push("link: " + a.href);
+					for (const a of document.querySelectorAll("a")) if (!/^#(hoje|publicacoes|prazos|casos|honorarios|conexoes|mais|colar|atendimento|cobrar\/renato-2|caso-novo(\/laudo)?|item-editar\/(sandra|instrucao|prazo-replica|prazo-recurso)|(honorario|item)-novo(\/(antonio|claudia|joana|padaria|renato))?|(caso|avisar|caso-editar)\/(antonio|claudia|joana|padaria|renato)|conferir\/ppp)$/.test(a.getAttribute("href"))) erros.push("link: " + a.href);
 					return erros.join("\n");
 				}`)
 				must(t, err)
@@ -315,7 +317,7 @@ func TestDemoCasosEDocumentos(t *testing.T) {
 	must(t, p.GetByLabel("PPP da Metalúrgica Aurora").Check())
 	tem(t, p, "main", "Recebido em 16/12")
 	// Quem usa teclado continua no mesmo lugar, e a tela nova começa pelo título.
-	must(t, ver.Locator(p.Locator("#doc-2")).ToBeFocused())
+	must(t, ver.Locator(p.Locator("#documentos-2")).ToBeFocused())
 	clica(t, p, ".voltar")
 	must(t, ver.Locator(p.Locator("h1")).ToBeFocused())
 }

@@ -78,9 +78,11 @@ export function descarta(id, onde) {
   muda('Publicação descartada.', onde, () => { publicacao(id).estado = 'descartada'; });
 }
 
-export function marcaDocumento(quem, i, feito) {
-  estado.casos[quem].documentos[i].feito = feito;
-  estado.casos[quem].documentos[i].nota = feito ? `Recebido em ${curta(hoje)}` : null;
+// `qual` é documentos ou perguntas: o que o caso ainda espera do cliente.
+export function marcaNoCaso(quem, qual, i, feito) {
+  const x = estado.casos[quem][qual][i];
+  x.feito = feito;
+  x.nota = feito ? `${qual === 'perguntas' ? 'Respondida' : 'Recebido'} em ${curta(hoje)}` : null;
   guarda();
 }
 
@@ -225,12 +227,14 @@ const proximo = () => `meu-${(estado.contador = (estado.contador ?? 0) + 1)}`;
 
 export const casoDoProcesso = (digitos, menos) => todosOsCasos().find((c) => c.id !== menos && c.processo && c.processo.replace(/\D/g, '') === digitos);
 
+const casoNovo = () => ({ criado: hoje, andamentos: [], documentos: [], foro: [], noticia: 'Oi, {trato}! Seu caso já está aberto aqui no escritório. Quando houver novidade, eu aviso.' });
+
 // Sem `id`, cria. `pub` é a publicação sem caso que deu origem a ele.
 export function salvaCaso(id, campos, pub) {
   const novo = id ?? proximo(), onde = pub ? `conferir/${pub}` : `caso/${novo}`;
   muda(id ? `Caso de ${campos.nome} atualizado.` : `Caso de ${campos.nome} criado.${pub ? ' Agora confira o prazo.' : ''}`, onde, () => {
     estado.casos[novo] = {
-      ...(estado.casos[id] ?? { criado: hoje, andamentos: [], documentos: [], foro: [], noticia: 'Oi, {trato}! Seu caso já está aberto aqui no escritório. Quando houver novidade, eu aviso.' }),
+      ...(estado.casos[id] ?? casoNovo()),
       ...campos,
     };
     if (pub) publicacao(pub).caso = novo;
@@ -263,4 +267,27 @@ export function salvaItem(id, { foro, ...campos }, onde) {
 export function apagaItem(id, onde) {
   const i = pendente(id);
   muda(`Apagado: ${nomeDoItem(i)}.`, onde, () => { estado.itens = estado.itens.filter((x) => x !== i); });
+}
+
+// Contar um atendimento. O texto e o que a pessoa já conferiu ficam guardados até o caso ser criado.
+export const contando = () => ({ texto: '', autorizou: false, ...estado.atendimento });
+export function guardaContando(r) {
+  estado.atendimento = r;
+  guarda();
+}
+
+// Só aqui o atendimento vira caso, e só com o que a pessoa deixou marcado.
+export function criaDoAtendimento(campos, { texto, autorizou, proposta }) {
+  const id = proximo(), marcados = (lista) => lista.filter((x) => x.sim), nomes = (lista) => marcados(lista).map((x) => ({ nome: x.nome }));
+  const tarefas = marcados(proposta.tarefas), n = tarefas.length;
+  muda(`Caso de ${campos.nome} criado${n ? `, com ${n} ${n === 1 ? 'tarefa' : 'tarefas'}` : ''}.`, `caso/${id}`, () => {
+    estado.casos[id] = {
+      ...casoNovo(), ...campos, autorizouIA: autorizou, atendimento: texto,
+      andamentos: [[hoje, 'Primeiro atendimento', 'O que o cliente contou está guardado no caso.']],
+      documentos: nomes(proposta.documentos), perguntas: nomes(proposta.perguntas),
+    };
+    for (const t of tarefas) estado.itens.push({ id: proximo(), tipo: 'tarefa', caso: id, titulo: t.nome, data: t.data });
+    estado.atendimento = undefined;
+  });
+  return id;
 }

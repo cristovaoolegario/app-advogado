@@ -61,6 +61,8 @@ footer button { margin-left: -12px; }
 .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .pilha, .fim { margin-top: 0; }
 .pilha .botao, .fim .botao { flex: 1 1 100%; }
+.lado .botao { flex: 1 1 auto; }
+.exemplos { margin-top: 12px; margin-bottom: 4px; }
 .campo { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 15px; font-weight: 600; }
 .sem-caso, .campo + .erro + .campos { margin-top: 12px; }
 .campo input, .campo select, textarea { width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--contorno); border-radius: 8px; background: #fff; color: var(--tinta); font: inherit; font-size: 16px; font-weight: 400; }
@@ -146,7 +148,7 @@ details dt { font-weight: 600; }
 
 @media (min-width: 900px) {
   .so-celular { display: none !important; }
-  .acoes { margin-left: auto; }
+  .acoes { display: flex; gap: 8px; margin-left: auto; }
   .totais, .cartoes { gap: 20px; }
   .totais { max-width: 760px; }
   .totais div { padding: 16px 24px; }

@@ -30,12 +30,11 @@ function comErro(controles, le) {
   };
 }
 
-export function telaCadastroDeCaso(id, pub) {
-  const c = id ? caso(id) : {}, p = pub && publicacao(pub), achado = p?.leu?.processos.length === 1 ? numeroDoProcesso(p.leu.processos[0]) : '';
-  const volta = id ? `caso/${id}` : pub ? 'publicacoes' : 'casos';
+// Os campos de um caso. `le()` devolve o que foi escrito, ou nada se houver erro; `rascunho()`, como está.
+export function camposDoCaso(c, id) {
   const nome = texto('k-nome', c.nome), trato = texto('k-trato', c.trato), acao = texto('k-acao', c.acao, { placeholder: 'Exemplo: Aposentadoria especial' });
-  const contra = texto('k-contra', c.contra, { placeholder: 'Exemplo: o INSS' }), processo = texto('k-processo', c.processo ?? achado, { inputmode: 'numeric', maxlength: 30 });
-  const orgao = texto('k-orgao', c.orgao ?? (p && !p.colada ? p.orgao : ''), { placeholder: 'Exemplo: Justiça Federal, 2ª Vara' }), situacao = texto('k-situacao', c.situacao, { placeholder: 'Exemplo: Falta o PPP.' });
+  const contra = texto('k-contra', c.contra, { placeholder: 'Exemplo: o INSS' }), processo = texto('k-processo', c.processo, { inputmode: 'numeric', maxlength: 30 });
+  const orgao = texto('k-orgao', c.orgao, { placeholder: 'Exemplo: Justiça Federal, 2ª Vara' }), situacao = texto('k-situacao', c.situacao, { placeholder: 'Exemplo: Falta o PPP.' });
   const resumo = e('textarea', { id: 'k-resumo', class: 'baixa', maxlength: 2000, value: c.resumo ?? '' });
   const controles = [nome, acao, processo];
 
@@ -51,18 +50,29 @@ export function telaCadastroDeCaso(id, pub) {
 
   const erro = comErro(controles, le);
   for (const x of controles) x.addEventListener('input', erro.confere);
+  const todos = { nome, trato, acao, contra, processo, orgao, situacao, resumo };
+  return {
+    le: erro.le,
+    rascunho: () => Object.fromEntries(Object.entries(todos).map(([k, x]) => [k, x.value])),
+    parte: e('section', { class: 'formulario' },
+      e('div', { class: 'campos largos' }, campo('Cliente', nome), campo('Como chamar nas mensagens', trato, 'Em branco, o app usa o primeiro nome.')),
+      e('div', { class: 'campos largos' }, campo('Assunto', acao), campo('Contra quem', contra)),
+      e('div', { class: 'campos largos' }, campo('Número do processo', processo, 'Pode ficar em branco se ainda não existe. Com ele, as publicações chegam já no caso.'), campo('Onde corre', orgao)),
+      campo('Em que pé está', situacao), campo('Resumo', resumo), erro.p),
+  };
+}
+
+export function telaCadastroDeCaso(id, pub) {
+  const p = pub && publicacao(pub), achado = p?.leu?.processos.length === 1 ? numeroDoProcesso(p.leu.processos[0]) : '';
+  const c = id ? caso(id) : { processo: achado, orgao: p && !p.colada ? p.orgao : '' }, volta = id ? `caso/${id}` : pub ? 'publicacoes' : 'casos', campos = camposDoCaso(c, id);
   const salva = () => {
-    const campos = erro.le();
-    if (campos) location.hash = `#${salvaCaso(id, campos, pub)}`;
+    const pronto = campos.le();
+    if (pronto) location.hash = `#${salvaCaso(id, pronto, pub)}`;
   };
   return {
     aba: 'casos', voltar: [volta, id ? c.nome : pub ? 'Publicações' : 'Casos'], titulo: id ? 'Editar caso' : 'Novo caso', sub: id ? c.nome : pub ? 'Para a publicação que chegou sem caso' : 'Só o nome e o assunto são obrigatórios',
     corpo: [e('div', { class: 'estreita' },
-      e('section', { class: 'formulario' },
-        e('div', { class: 'campos largos' }, campo('Cliente', nome), campo('Como chamar nas mensagens', trato, 'Em branco, o app usa o primeiro nome.')),
-        e('div', { class: 'campos largos' }, campo('Assunto', acao), campo('Contra quem', contra)),
-        e('div', { class: 'campos largos' }, campo('Número do processo', processo, 'Pode ficar em branco se ainda não existe. Com ele, as publicações chegam já no caso.'), campo('Onde corre', orgao)),
-        campo('Em que pé está', situacao), campo('Resumo', resumo), erro.p),
+      campos.parte,
       e('div', { class: 'botoes fim' }, e('button', { type: 'button', class: 'botao principal', id: 'k-salvar', on: { click: salva } }, id ? 'Salvar' : 'Criar caso'), e('a', { class: 'botao', href: `#${volta}` }, 'Cancelar')))],
   };
 }

@@ -6,8 +6,8 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 
 - Planejamento em validação: funcionalidades, telas e perguntas em [VALIDACAO.md](VALIDACAO.md).
 - Apresentação no ar: https://cristovaoolegario.github.io/app-advogado/.
-- Demonstração em `/demo/`: da publicação ao aviso ao cliente (PR 3), honorários, conexões e colar uma publicação (PR 4), cadastros à mão (PR 5). A apresentação ainda não leva até ela e os buscadores são avisados para não a listar; isso muda quando o passeio guiado estiver pronto.
-- A seguir na demonstração: contar um atendimento, ajuda da IA com respostas prontas e o passeio guiado.
+- Demonstração em `/demo/`: da publicação ao aviso ao cliente (PR 3), honorários, conexões e colar uma publicação (PR 4), cadastros à mão (PR 5), contar um atendimento (PR 6). A apresentação ainda não leva até ela e os buscadores são avisados para não a listar; isso muda quando o passeio guiado estiver pronto.
+- A seguir na demonstração: ajuda da IA com respostas prontas, pedir um documento e o passeio guiado.
 - Integrações: falta testar o DJEN de uma conexão no Brasil, achar o termo de uso dele e perguntar ao tribunal sobre o Eproc (ver [INTEGRACOES.md](INTEGRACOES.md)).
 
 ## Etapas
@@ -41,7 +41,8 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 - [x] Colar uma publicação: o app acha processo, data e prazo no texto, e a pessoa confere (PR 4)
 - [x] Cadastro à mão: criar e editar caso, prazo, tarefa e audiência; apagar os três últimos (PR 5)
 - [x] Criar um caso a partir da publicação que chegou sem caso (PR 5)
-- [ ] Contar um atendimento e virar caso, com resposta pronta
+- [x] Contar um atendimento e virar caso, com resposta pronta e também à mão (PR 6)
+- [x] Perguntas ao cliente no caso, para marcar quando ele responder (PR 6)
 - [ ] Ajuda da IA no caso, com respostas prontas
 - [ ] Pedir ao cliente o documento que falta, a partir do caso
 - [ ] Passeio guiado e entrada pela apresentação
@@ -52,7 +53,9 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 - [ ] Login por link e Google, escritório e isolamento de dados, a partir do app-professores
 - [ ] Clientes, casos, tarefas, audiências, documentos pendentes e a mensagem para pedi-los
 - [ ] Cadastro à mão de casos, prazos, tarefas e audiências
-- [ ] Documentos que o caso precisa: acrescentar, editar e tirar
+- [ ] Documentos e perguntas do caso: acrescentar, editar e tirar depois que o caso existe
+- [ ] Escrever a resposta de cada pergunta ao cliente
+- [ ] Contar outro atendimento em um caso que já existe
 - [ ] Encerrar, reabrir e apagar um caso
 - [ ] Não perder o que foi digitado ao sair de um cadastro sem salvar
 - [ ] Ver o que já foi concluído e reabrir
@@ -80,6 +83,8 @@ Atualizado em 28/12/2026. Toda mudança no código atualiza esta página no mesm
 ### 8. IA
 - [ ] Termo e autorização do cliente; sem autorização, a IA não roda
 - [ ] Contar um atendimento e o app montar o caso
+- [ ] Trocar nomes e documentos por códigos antes do envio, sem deixar escapar nenhum
+- [ ] Decidir se o app terá ditado próprio: no do teclado, a voz pode ir para o fabricante do aparelho
 - [ ] Próximo passo do caso
 - [ ] Ler a publicação, explicar o andamento e escrever o aviso
 - [ ] Achar falhas, prever a outra parte, preparar audiência, rascunhar peça
@@ -111,6 +116,9 @@ Só acontece se um tribunal aceitar o app. A primeira versão não depende dela.
 | 28/12/2026 | O motor desconta sozinho só os feriados nacionais. Carnaval, Semana Santa, Corpus Christi e os da Justiça Federal geram aviso, e o advogado cadastra | Variam por tribunal. Sem o cadastro, a data sai antes da certa, nunca depois |
 | 28/12/2026 | Publicação que cai no recesso: a conta começa em 21/01 (proposta, a validar) | Das duas leituras possíveis, é a que dá a data mais cedo |
 | 28/12/2026 | A primeira parte da demonstração só conta prazo do processo civil | Os artigos do penal e do trabalhista ainda não foram lidos na fonte |
+| 28/12/2026 | No atendimento, a IA só lê o texto se o advogado marcar que o cliente autorizou por escrito. Sem isso, o caso é preenchido à mão, na mesma tela | A recomendação da OAB pede autorização, e o app tem de servir sem IA |
+| 28/12/2026 | Na demonstração, texto que não é de um dos exemplos não recebe sugestão, e a tela diz por quê | Uma resposta pronta que não combina com o texto pareceria leitura errada da IA |
+| 28/12/2026 | O texto do atendimento fica guardado no caso | É o original com que a sugestão foi comparada |
 | 28/12/2026 | O prazo cadastrado à mão pode ser contado pelo motor ou ter o último dia escrito pelo advogado. O escrito fica marcado como "data escrita por você" | O motor só conta o processo civil, e a pessoa precisa saber o que o app calculou e o que não calculou |
 | 28/12/2026 | Mudar a data de um prazo corrige também o andamento, a publicação e a mensagem ao cliente | Uma data velha na mensagem é pior do que nenhuma |
 | 28/12/2026 | Data em fim de semana, feriado, recesso ou já passada gera aviso e não impede salvar | Quem decide é o advogado |
